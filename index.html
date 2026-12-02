@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Personaliza los productos de tu evento y prepara tu solicitud de cotización.">
+<title>Estudio del Kit | Arma tu Kit</title>
+<style>
+:root{color-scheme:light;--ink:#101b21;--muted:#4c5c62;--line:#d6e0df;--green:#e2fa75;--bg:#f2f6f5;--dark:#10242a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.46 system-ui,sans-serif}header{background:var(--dark);color:white}.hero{max-width:1200px;margin:auto;padding:30px 26px 40px;position:relative}.brand{font-size:.78rem;letter-spacing:.15em;color:var(--green);font-weight:800}.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1;letter-spacing:-.065em;margin:26px 0 10px}.hero p{color:#cedbdc;margin:0;max-width:36rem}.layout{max-width:1200px;margin:auto;padding:26px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(295px,1fr);gap:22px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}.panel+.panel{margin-top:16px}h2,h3,p{margin-top:0}h2{font-size:1.32rem;letter-spacing:-.035em;margin-bottom:4px}h3{font-size:1rem;margin-bottom:4px}.muted{color:var(--muted);font-size:.9rem}.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category{line-height:1.15;min-height:52px;padding:8px;font-size:.9rem}.category[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0 18px}.field{display:grid;gap:5px;margin:0;font-weight:650;font-size:.9rem;min-width:0}.full{grid-column:1/-1}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;min-width:0;background:white;border:1px solid #aebfbc;border-radius:8px;padding:9px;color:var(--ink);min-height:44px}input[type=file]{padding:7px}textarea{resize:vertical}button{cursor:pointer;background:white;border:1px solid #aebfbc;padding:10px 14px;border-radius:9px;font-weight:750;color:var(--ink);min-height:43px}button.primary{background:var(--green);border-color:#a8bf48}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid #167665;outline-offset:2px}.notice{margin:12px 0 0;font-size:.9rem;color:#185e4e;min-height:1.3em}.summary{position:sticky;top:15px}.summary header{background:none;color:inherit;display:flex;justify-content:space-between;gap:10px;align-items:start}.badge{background:#e8efed;border-radius:100px;padding:3px 10px;white-space:nowrap;font-size:.8rem;font-weight:740}.empty{padding:20px 12px;border:1px dashed #b4c5c1;border-radius:9px;color:var(--muted);margin:10px 0 14px}.line{padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.line p{font-size:.91rem;color:var(--muted);margin:0 0 8px}.line button{font-size:.83rem;padding:6px 10px;min-height:36px;margin-right:6px}.output{display:grid;gap:8px;margin-top:15px}.estimate{margin:12px 0 0}.preview{max-width:140px;max-height:105px;object-fit:contain;border:1px solid var(--line);border-radius:8px}.foot{max-width:1200px;margin:auto;padding:0 26px 25px;color:var(--muted);font-size:.9rem}@media(max-width:740px){.layout{grid-template-columns:1fr;padding:14px;gap:14px}.panel{padding:15px}.summary{position:static}.hero{padding:23px 15px 29px}.hero h1{margin:18px 0 8px}.foot{padding:0 14px 18px}}@media(max-width:350px){.categories{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+
+
+:root{--ink:#2d1f26;--muted:#66525c;--line:#e6d8de;--green:#fcda69;--bg:#f9f3ef;--dark:#481936}
+body{background:var(--bg)}
+.hero{max-width:1460px;padding:19px 28px;display:flex;gap:18px;align-items:center;justify-content:space-between}.hero h1{margin:0;font-size:clamp(1.6rem,4vw,2.5rem);letter-spacing:-.06em}.hero p{font-size:.9rem;text-align:right;color:#f5e6ed}.brand{display:block;margin-bottom:4px;color:#ffde74}.layout{max-width:1460px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.25fr) minmax(220px,.78fr);gap:15px;padding:20px 24px}.column{min-width:0}.panel{border-radius:15px;padding:18px}.category[aria-pressed=true]{color:#401632;background:#ffda76;border-color:#dcb856}.selector{grid-column:1/-1;padding:8px 0;background:none;border:0;display:block}.category{min-height:44px;border-radius:100px;background:white;padding:6px 14px;white-space:nowrap}.categories{display:flex;flex-wrap:wrap;gap:7px}.summary{top:15px}.stage{grid-column:2;grid-row:2;background:#f0e1e7;position:relative;min-width:0;border:1px solid #e3d0da;border-radius:20px;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:space-between}.stage-head{padding:23px 23px 0;z-index:1}.stage-head p{margin:0;font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#642847}.stage h2{margin:4px 0 0;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1}.stage svg{width:100%;height:300px;display:block}.stage-foot{margin:0 20px 18px;display:flex;gap:9px;justify-content:space-between;align-items:center;flex-wrap:wrap}.stage-foot p{margin:0;font-size:.86rem;color:#593d4c}.flip{min-height:38px;padding:6px 12px;font-size:.83rem}.summary h2{white-space:nowrap}.panel.editor{grid-column:1;grid-row:2}.panel.summary{grid-column:3;grid-row:2}.foot{max-width:1460px}.grid{gap:10px}.editor .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editor #add{width:100%}.editor #cancel:not([hidden]){width:100%;margin-top:7px}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(255px,.85fr) minmax(280px,1.15fr)}.panel.summary{grid-column:1/-1;grid-row:3;position:static}.stage{grid-column:2}}@media(max-width:650px){.hero{padding:15px}.hero p{display:none}.layout{display:flex;flex-direction:column;padding:12px;gap:12px}.selector{width:100%;padding:0}.categories{display:flex;overflow:auto;flex-wrap:nowrap;padding-bottom:4px}.category{white-space:nowrap}.stage{order:1;width:100%;min-height:300px}.stage svg{height:213px}.stage-head{padding:15px 16px 0}.stage-foot{margin:0 14px 12px}.panel.editor{order:2;width:100%}.panel.summary{order:3;width:100%}}[hidden]{display:none!important}
+
+</style>
+</head>
+<body>
+<header><div class="hero"><div><span class="brand">DISEÑO PARA EVENTOS</span><h1>Estudio del Kit</h1></div><p>Diseña el producto. Mira cómo cambia. Arma tu kit.</p></div></header>
+<main class="layout">
+<nav class="selector" aria-label="Elige un producto"><div class="categories" id="categories" aria-label="Productos"></div></nav>
+<section class="stage" aria-labelledby="stageTitle">
+<div class="stage-head"><p>Vista previa en vivo</p><h2 id="stageTitle">Medallas</h2></div>
+<svg id="render" role="img" aria-label="Ilustración del producto" viewBox="0 0 420 300"></svg>
+<div class="stage-foot"><p id="stageMeta">Ilustración de referencia</p><button type="button" class="flip" id="flip" hidden>Ver reverso</button></div>
+</section>
+<section class="panel editor" aria-labelledby="custom"><h2 id="custom">Personaliza tu producto</h2><form id="product"><div id="fields" class="grid"></div><button type="submit" class="primary" id="add">Agregar al kit</button> <button type="button" id="cancel" hidden>Cancelar edición</button></form><p class="notice" id="notice" role="status"></p></section>
+<aside class="panel summary" aria-labelledby="summary"><header><h2 id="summary">Tu kit</h2><span class="badge" id="count" aria-live="polite">0 piezas</span></header><div id="list"></div><div class="output"><label class="field">Notas para la cotización <textarea id="notes" maxlength="500" rows="2" placeholder="Ej. nombre del evento o fecha de entrega"></textarea></label><button type="button" class="primary" id="download" disabled>Descargar solicitud</button></div><p class="muted estimate">Precios por confirmar. No se envía ningún pedido desde aquí. Si usas una imagen, adjunta el original al compartir la solicitud.</p></aside>
+</main>
+<footer class="foot">Tu kit se guarda en este navegador. Las imágenes solo se previsualizan y no se suben.</footer>
+<script>
+'use strict';
+const products={med:'Medallas',tee:'Playeras',wind:'Rompevientos',award:'Reconocimientos',sock:'Calcetas',mask:'Pasamontañas'};
+const options={finish:['Oro','Plata','Cobre','Níquel','Impresión digital','Insertos','Negro eléctrico','Otro'],side:['Sencilla (1 cara)','Doble (2 caras)'],ribbon:['Sencillo','Sublimado'],fabric:['Cool Drive','Cold Max'],sleeve:['Normal','Larga','Tank','3/4'],size:['XS','S','M','L','XL','XXL','Otra']};
+const q=id=>document.getElementById(id), form=q('product'), fields=q('fields');
+let reverse=false;
+let selected='med',editing=null,items=[],reference='',previewURL='';
+try{ const saved=JSON.parse(localStorage.getItem('arma-kit-v1')||'{}');if(Array.isArray(saved.items))items=saved.items.filter(x=>x&&products[x.kind]&&Number.isInteger(x.qty)&&x.details&&typeof x.details==='object');q('notes').value=typeof saved.notes==='string'?saved.notes:'';}catch{}
+function persist(){try{localStorage.setItem('arma-kit-v1',JSON.stringify({items,notes:q('notes').value}));}catch{}}
+const select=(id,label,values)=>'<label class="field">'+label+'<select id="'+id+'" name="'+id+'" required><option value="">Elige una opción</option>'+values.map(v=>'<option>'+v+'</option>').join('')+'</select></label>';
+const input=(id,label,attr='')=>'<label class="field">'+label+'<input id="'+id+'" name="'+id+'" '+attr+'></label>';
+const conditional=(id,inside)=>'<div class="full" id="'+id+'" hidden>'+inside+'</div>';
+function release(){if(previewURL) URL.revokeObjectURL(previewURL);previewURL='';}
+function setFields(item){
+ release();reverse=false;reference=item?.reference||'';
+ let h=input('qty','Cantidad','type="number" min="1" max="100000" value="1" required');
+ if(selected==='med'){
+  h+=select('finish','Acabado o modelo',options.finish)+conditional('otherFinishWrap',input('otherFinish','Describe el otro acabado','maxlength="80"'));
+  h+=input('cm','Tamaño (cm)','type="number" min="6" max="10" step="0.1" value="6" required')+select('side','Tipo de vista',options.side)+select('enamel','Esmalte',['Sin esmalte','Con esmalte'])+conditional('inksWrap',select('inks','Número de tintas',['1','2','3','4']))+select('ribbon','Tipo de listón',options.ribbon);
+ }
+ if(selected==='tee')h+=select('fabric','Tela',options.fabric)+select('sleeve','Manga',options.sleeve);
+ if(['tee','wind'].includes(selected))h+=select('size','Talla',options.size)+conditional('otherSizeWrap',input('otherSize','Especifica la talla','maxlength="35"'));
+ if(['med','award'].includes(selected)){
+  h+=select('design','Diseño',['Sin diseño','Con diseño']);
+  h+=conditional('imageWrap','<label class="field">Imagen de referencia (opcional)<input id="image" type="file" accept="image/jpeg,image/png,image/webp"></label><p id="fileName" class="muted"></p><img id="preview" class="preview" alt="Vista previa de tu diseño" hidden>');
+ }
+ fields.innerHTML=h;
+ if(item){
+   q('qty').value=item.qty;
+   for(const [key,val] of Object.entries(item.details)) if(q(key))q(key).value=val;
+ }
+ q('add').textContent=item?'Guardar cambios':'Agregar al kit';
+ q('cancel').hidden=!item;
+ q('custom').textContent=(item?'Edita: ':'Personaliza: ')+products[selected];
+ conditions(false);
+}
+function toggle(w,id,on,required){
+ const area=q(w), field=q(id); if(!area||!field)return;
+ area.hidden=!on;field.disabled=!on;field.required=on&&required;
+}
+function conditions(clear=true){
+ toggle('otherFinishWrap','otherFinish',q('finish')?.value==='Otro',true);
+ toggle('inksWrap','inks',q('enamel')?.value==='Con esmalte',true);
+ toggle('otherSizeWrap','otherSize',q('size')?.value==='Otra',true);
+ const withDesign=q('design')?.value==='Con diseño';
+ toggle('imageWrap','image',withDesign,false);
+ if(!withDesign&&clear){reference='';release();if(q('image'))q('image').value='';if(q('preview'))q('preview').hidden=true;}
+ if(q('fileName'))q('fileName').textContent=reference?'Archivo de referencia: '+reference:'Si todavía no lo tienes a mano, puedes adjuntarlo al enviar la solicitud.';
+ drawStage();
+}
+const names={finish:'Acabado',otherFinish:'Especificación',cm:'Tamaño',side:'Vista',enamel:'Esmalte',inks:'Tintas',ribbon:'Listón',fabric:'Tela',sleeve:'Manga',size:'Talla',otherSize:'Especificación de talla',design:'Diseño'};
+function describe(item){
+ const parts=Object.entries(item.details).filter(([k])=>Object.hasOwn(names,k)).map(([k,v])=>names[k]+': '+v+(k==='cm'?' cm':''));
+ if(item.reference)parts.push('Adjuntar archivo: '+item.reference);
+ return parts.join(' · ');
+}
+function node(tag,text,cls){const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el;}
+function selectProduct(kind){selected=kind;editing=null;setFields();renderCategories();q('notice').textContent='';}
+function renderCategories(){
+ q('categories').replaceChildren();
+ for(const [key,label] of Object.entries(products)){
+  const b=node('button',label,'category');b.type='button';b.setAttribute('aria-pressed',String(key===selected));
+  b.onclick=()=>{if(key!==selected){selectProduct(key);Array.from(q('categories').children).find(el=>el.textContent===label)?.focus();}};q('categories').append(b);
+ }
+}
+function render(){
+ const list=q('list');list.replaceChildren();
+ const total=items.reduce((acc,x)=>acc+x.qty,0);
+ q('count').textContent=total+' '+(total===1?'pieza':'piezas');
+ q('download').disabled=!items.length;
+ if(!items.length)list.append(node('p','Aún no agregas productos.','empty'));
+ items.forEach((item,i)=>{
+  const row=node('div','','line');row.append(node('h3',products[item.kind]+' × '+item.qty));
+  const desc=describe(item);if(desc)row.append(node('p',desc));
+  const edit=node('button','Editar'),remove=node('button','Quitar');
+  for(const b of [edit,remove])b.type='button';
+  edit.setAttribute('aria-label','Editar '+products[item.kind]+' del renglón '+(i+1));
+  remove.setAttribute('aria-label','Quitar '+products[item.kind]+' del renglón '+(i+1));
+  edit.onclick=()=>{selected=item.kind;editing=i;setFields(item);renderCategories();q('notice').textContent='';q('qty').focus();};
+  remove.onclick=()=>{
+    items.splice(i,1);
+    if(editing===i){editing=null;setFields();}else if(editing!==null&&editing>i)editing--;
+    persist();render();q('notice').textContent='Producto quitado del kit.';q('add').focus({preventScroll:true});
+  };
+  row.append(edit,remove);list.append(row);
+ });
+}
+fields.addEventListener('change',e=>{
+ if(e.target.id==='image'){
+  const f=e.target.files[0];release();
+  if(f&&(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>10*1024*1024)){
+   e.target.value='';reference='';q('preview').hidden=true;q('notice').textContent='Selecciona un JPG, PNG o WebP de hasta 10 MB.';
+  }else{
+   reference=f?.name||'';q('preview').hidden=!f;
+   if(f){previewURL=URL.createObjectURL(f);q('preview').src=previewURL;}
+   q('notice').textContent='';
+  }
+ }
+ conditions();
+});
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ const data=Object.fromEntries(new FormData(form)),qty=Number(data.qty);delete data.qty;
+ const item={kind:selected,qty,details:data,reference};
+ const updating=editing!==null;
+ if(updating)items[editing]=item;else items.push(item);
+ editing=null;persist();render();setFields();
+ q('notice').textContent=updating?'Cambios guardados.':products[selected]+' se agregó al kit.';
+});
+q('cancel').onclick=()=>selectProduct(selected);
+q('notes').addEventListener('input',persist);
+q('download').onclick=()=>{
+ if(!items.length)return;
+ const content=['SOLICITUD DE COTIZACIÓN','Arma tu Kit','',...items.flatMap((x,i)=>[(i+1)+'. '+products[x.kind]+' × '+x.qty,describe(x),'']), 'Total de piezas: '+items.reduce((a,x)=>a+x.qty,0),'', 'Notas: '+(q('notes').value.trim()||'Sin notas'),'','Precios por confirmar. Si se indica un archivo de referencia, adjuntarlo al compartir esta solicitud.'].join('\n');
+ const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'})),a=node('a');a.href=url;a.download='solicitud-arma-tu-kit.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+
+const swatches={'Oro':['#f4d27e','#9b5626'],'Plata':['#edf4fb','#768fa0'],'Cobre':['#f0ab85','#8a4328'],'Níquel':['#dce0d1','#71806d'],'Impresión digital':['#f0baff','#84329c'],'Insertos':['#a2d7cd','#34675e'],'Negro eléctrico':['#6a5d80','#191523']};
+const svgPath=(d,fill,stroke='#481936',width='2')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+function drawStage(){
+ const kind=selected, f=id=>q(id)?.value||'', two=kind==='med'&&f('side')==='Doble (2 caras)';
+ if(!two)reverse=false;
+ q('flip').hidden=!two;q('flip').textContent=reverse?'Ver frente':'Ver reverso';
+ q('stageTitle').textContent=products[kind];
+ const c=swatches[f('finish')]||swatches.Oro;
+ const frame='<defs><pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#906078" opacity=".28"/></pattern><linearGradient id="metal" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient><clipPath id="badgeCrop"><circle cx="210" cy="179" r="39"/></clipPath><clipPath id="awardCrop"><rect x="172" y="117" width="76" height="79" rx="5"/></clipPath></defs><rect width="420" height="298" fill="url(#dots)"/><ellipse cx="210" cy="260" rx="110" ry="13" fill="#744357" opacity=".14"/>';
+ let shape='', meta='Ilustración de referencia';
+ if(kind==='med'){
+  const cm=Math.max(6,Math.min(10,Number(f('cm'))||6)),scale=.8+(cm-6)*.075, sublimated=f('ribbon')==='Sublimado';
+  const icon=reverse?svgPath('M184 184h52 M194 196h32 M199 172h22','none',c[1],'3'):svgPath('M210 143l10 23 24 2-18 15 6 24-22-13-22 13 6-24-18-15 24-2z','#fff0bd',c[1],'2');
+  const ink=Number(f('inks'))||0;
+  const inkmarks=Array.from({length:f('enamel')==='Con esmalte'?ink:0},(_,i)=>'<circle cx="'+(210-(ink-1)*7+i*14)+'" cy="221" r="4" fill="'+['#c94c67','#285d63','#8b54b4','#b9751f'][i]+'"/>').join('');
+  shape='<g transform="translate(210 160) scale('+scale+') translate(-210 -160)">'+svgPath('M157 22h36l39 102h-30z',sublimated?'#c55385':'#68284f')+svgPath('M227 22h36l-45 101h-30z',sublimated?'#e5a45f':'#9a4169')+
+  (sublimated?svgPath('M168 26l42 92 M250 26l-39 92','none','#ffdf9b','3'):'')+
+  '<rect x="199" y="104" width="22" height="20" rx="5" fill="url(#metal)" stroke="'+c[1]+'" stroke-width="3"/><circle cx="210" cy="179" r="64" fill="url(#metal)" stroke="'+c[1]+'" stroke-width="4"/><circle cx="210" cy="179" r="53" fill="'+c[0]+'" stroke="'+c[1]+'" stroke-width="2"/>'+
+  (!reverse&&previewURL?'<image href="'+previewURL+'" x="171" y="140" width="78" height="78" clip-path="url(#badgeCrop)" preserveAspectRatio="xMidYMid slice"/>':icon)+inkmarks+'</g>';
+  meta=(f('finish')||'Oro de muestra')+' · '+cm+' cm · '+(reverse?'Reverso':'Frente');
+ }else if(kind==='tee'||kind==='wind'){
+  const sl=f('sleeve'), jacket=kind==='wind';
+  const cut=jacket||sl==='Larga'?'M149 64l-47 31-32 113 36 10 32-92v115h144V126l32 92 36-10-32-113-47-31':'M149 64l-47 31-25 46 45 21 16-34v113h144V128l16 34 45-21-25-46-47-31';
+  const tank='M157 64h31q22 30 44 0h31v39q-1 27 19 35v103H138V138q20-8 19-35z';
+  shape=svgPath(!jacket&&sl==='Tank'?tank:cut+'h-33q-28 30-56 0z',jacket?'#5c3153':(f('fabric')==='Cold Max'?'#4b7280':'#aa4e73'))+
+  (jacket?svgPath('M210 81v160 M157 188l22-15 M263 188l-22-15','none','#e6cadb','3'):svgPath('M188 68q22 23 44 0 M192 159h36','none','#f8dce8','3'))+
+  (!jacket&&sl==='3/4'?svgPath('M102 132l-23 40 30 14 24-41 M318 132l23 40-30 14-24-41','#9c4567'):'');
+  meta=[f('fabric'),sl,f('size')?'Talla '+(f('otherSize')||f('size')):''].filter(Boolean).join(' · ')||meta;
+ }else if(kind==='award'){
+  shape=svgPath('M160 224l17-119 33-37 34 37 17 119z','#ecc883')+svgPath('M155 224h110l15 28H140z','#6b3556')+svgPath('M181 177h58 M185 191h50 M194 160h32','none','#875438','3')+
+  (previewURL?'<image href="'+previewURL+'" x="172" y="117" width="76" height="79" clip-path="url(#awardCrop)" preserveAspectRatio="xMidYMid slice"/>':'');
+  meta=f('design')||meta;
+ }else if(kind==='sock'){
+  const sock='M162 82h51v86q0 18-16 27l-37 27q-23 17-40-5-17-21 5-39l37-28z';
+  shape='<g transform="translate(67 -12)">'+svgPath(sock,'#c46b8f')+svgPath('M164 98h47 M164 108h47','none','#f4d9df','3')+'</g>'+svgPath(sock,'#71476d')+svgPath('M164 98h47 M164 108h47','none','#f4d9df','3');
+ }else{
+  shape=svgPath('M154 221v-100a56 56 0 0 1 112 0v100l12 19H142z','#4e345b')+svgPath('M162 125q48-23 96 0v27q-48 19-96 0z','#efe1e7','#2d1f26','4')+svgPath('M165 201h90','none','#b887a5','3');
+ }
+ q('render').innerHTML=frame+shape;
+ q('render').setAttribute('aria-label',products[kind]+'. '+meta);
+ q('stageMeta').textContent=meta;
+}
+q('flip').onclick=()=>{reverse=!reverse;drawStage();};
+fields.addEventListener('input',drawStage);
+
+renderCategories();setFields();render();
+</script>
+</body>
+</html>
