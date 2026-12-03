@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Personaliza los productos de tu evento y prepara tu solicitud de cotización.">
-<title>Estudio del Kit | Arma tu Kit</title><meta name="kit-version" content="medallas-medidas-caras">
+<title>Estudio del Kit | Arma tu Kit</title><meta name="kit-version" content="pedido-whatsapp">
 <style>
 :root{color-scheme:light;--ink:#101b21;--muted:#4c5c62;--line:#d6e0df;--green:#e2fa75;--bg:#f2f6f5;--dark:#10242a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.46 system-ui,sans-serif}header{background:var(--dark);color:white}.hero{max-width:1200px;margin:auto;padding:30px 26px 40px;position:relative}.brand{font-size:.78rem;letter-spacing:.15em;color:var(--green);font-weight:800}.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1;letter-spacing:-.065em;margin:26px 0 10px}.hero p{color:#cedbdc;margin:0;max-width:36rem}.layout{max-width:1200px;margin:auto;padding:26px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(295px,1fr);gap:22px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}.panel+.panel{margin-top:16px}h2,h3,p{margin-top:0}h2{font-size:1.32rem;letter-spacing:-.035em;margin-bottom:4px}h3{font-size:1rem;margin-bottom:4px}.muted{color:var(--muted);font-size:.9rem}.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category{line-height:1.15;min-height:52px;padding:8px;font-size:.9rem}.category[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0 18px}.field{display:grid;gap:5px;margin:0;font-weight:650;font-size:.9rem;min-width:0}.full{grid-column:1/-1}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;min-width:0;background:white;border:1px solid #aebfbc;border-radius:8px;padding:9px;color:var(--ink);min-height:44px}input[type=file]{padding:7px}textarea{resize:vertical}button{cursor:pointer;background:white;border:1px solid #aebfbc;padding:10px 14px;border-radius:9px;font-weight:750;color:var(--ink);min-height:43px}button.primary{background:var(--green);border-color:#a8bf48}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid #167665;outline-offset:2px}.notice{margin:12px 0 0;font-size:.9rem;color:#185e4e;min-height:1.3em}.summary{position:sticky;top:15px}.summary header{background:none;color:inherit;display:flex;justify-content:space-between;gap:10px;align-items:start}.badge{background:#e8efed;border-radius:100px;padding:3px 10px;white-space:nowrap;font-size:.8rem;font-weight:740}.empty{padding:20px 12px;border:1px dashed #b4c5c1;border-radius:9px;color:var(--muted);margin:10px 0 14px}.line{padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.line p{font-size:.91rem;color:var(--muted);margin:0 0 8px}.line button{font-size:.83rem;padding:6px 10px;min-height:36px;margin-right:6px}.output{display:grid;gap:8px;margin-top:15px}.estimate{margin:12px 0 0}.preview{max-width:140px;max-height:105px;object-fit:contain;border:1px solid var(--line);border-radius:8px}.foot{max-width:1200px;margin:auto;padding:0 26px 25px;color:var(--muted);font-size:.9rem}@media(max-width:740px){.layout{grid-template-columns:1fr;padding:14px;gap:14px}.panel{padding:15px}.summary{position:static}.hero{padding:23px 15px 29px}.hero h1{margin:18px 0 8px}.foot{padding:0 14px 18px}}@media(max-width:350px){.categories{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
 
@@ -14,10 +14,12 @@ body{background:var(--bg)}
 @media(max-width:1100px){.layout{grid-template-columns:minmax(255px,.85fr) minmax(280px,1.15fr)}.panel.summary{grid-column:1/-1;grid-row:3;position:static}.stage{grid-column:2}}@media(max-width:650px){.hero{padding:15px}.hero p{display:none}.layout{display:flex;flex-direction:column;padding:12px;gap:12px}.selector{width:100%;padding:0}.categories{display:flex;overflow:auto;flex-wrap:nowrap;padding-bottom:4px}.category{white-space:nowrap}.stage{order:1;width:100%;min-height:300px}.stage svg{height:213px}.stage-head{padding:15px 16px 0}.stage-foot{margin:0 14px 12px}.panel.editor{order:2;width:100%}.panel.summary{order:3;width:100%}}[hidden]{display:none!important}
 
 .med-spec{grid-column:1/-1;border:1px solid #d9b6ca;border-radius:12px;padding:12px;min-width:0;margin:0;background:#fff9fc}.med-spec legend{font-size:.96rem;font-weight:800;color:#481936;padding:0 5px}.med-spec p{font-size:.81rem;color:#66525c;margin:5px 0 9px}.med-spec .field{margin-bottom:4px}.med-spec .measure{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0 0 12px}.med-spec .measure button{font-size:.82rem;padding:4px 2px;min-height:40px;white-space:nowrap}.med-spec .measure button[aria-pressed=true]{background:#ffda76;border-color:#a67e25}.faces{margin:0;padding:0;border:0;min-width:0}.faces legend{font-size:.9rem;color:var(--ink);padding:0;margin-bottom:5px}.face-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.face-options label{display:flex;gap:4px;align-items:center;padding:6px 5px;border:1px solid #bdabb4;border-radius:8px;font-size:.82rem;min-height:45px;cursor:pointer}.face-options label:has(input:checked){background:#ffda76;border-color:#a67e25}.face-options input[type=radio]{accent-color:#481936;width:15px;min-height:0;flex:none;margin:0;padding:0}.face-options small{display:block;font-size:.77rem;color:#59404d}
+.kit-jump{display:none}.order{padding:14px;border-radius:13px;background:#eaf6ee;border:1px solid #c6e3d0;display:grid;gap:7px}.order h3{margin:0;color:#153c2c}.order p{font-size:.84rem;margin:0;color:#37594a}.order-action,.order-copy{width:100%;min-height:48px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:8px 10px;font-weight:750;line-height:1.2}.order-action{color:white;background:#0c6244;border:1px solid #0c6244;text-decoration:none}.order-action[href]:hover{background:#084d35}.order-action[aria-disabled=true]{background:#dbe8df;border-color:#bdcec2;color:#496258;cursor:not-allowed}.order-action svg{width:20px;height:20px;flex:none}.order-copy{min-height:43px;background:white;color:#0c6244}.order .assist{margin:3px 0}.order-paste{display:grid;gap:4px}.order-paste textarea{font-size:.9rem;min-height:90px}.output .secondary{background:white}.summary{scroll-margin-top:14px}
+@media(max-width:650px){.kit-jump{display:inline-flex;align-items:center;min-height:44px;flex:none;padding:8px 10px;border:1px solid #f6cadf;border-radius:100px;color:#fff4f8;text-decoration:none;font-size:.85rem;font-weight:750}.hero{gap:9px}.order{padding:12px}.order-action{min-height:48px}}
 </style>
 </head>
 <body>
-<header><div class="hero"><div><span class="brand">DISEÑO PARA EVENTOS</span><h1>Estudio del Kit</h1></div><p>Diseña el producto. Mira cómo cambia. Arma tu kit.</p></div></header>
+<header><div class="hero"><div><span class="brand">DISEÑO PARA EVENTOS</span><h1>Estudio del Kit</h1></div><p>Diseña el producto. Mira cómo cambia. Arma tu kit.</p><a class="kit-jump" id="kitJump" href="#tu-kit">Ver mi kit</a></div></header>
 <main class="layout">
 <nav class="selector" aria-label="Elige un producto"><div class="categories" id="categories" aria-label="Productos"></div></nav>
 <section class="stage" aria-labelledby="stageTitle">
@@ -26,7 +28,7 @@ body{background:var(--bg)}
 <div class="stage-foot"><p id="stageMeta">Ilustración de referencia</p><button type="button" class="flip" id="flip" hidden>Ver reverso</button></div>
 </section>
 <section class="panel editor" aria-labelledby="custom"><h2 id="custom">Personaliza tu producto</h2><form id="product"><div id="fields" class="grid"></div><button type="submit" class="primary" id="add">Agregar al kit</button> <button type="button" id="cancel" hidden>Cancelar edición</button></form><p class="notice" id="notice" role="status"></p></section>
-<aside class="panel summary" aria-labelledby="summary"><header><h2 id="summary">Tu kit</h2><span class="badge" id="count" aria-live="polite">0 piezas</span></header><div id="list"></div><div class="output"><label class="field">Notas para la cotización <textarea id="notes" maxlength="500" rows="2" placeholder="Ej. nombre del evento o fecha de entrega"></textarea></label><button type="button" class="primary" id="download" disabled>Descargar solicitud</button></div><p class="muted estimate">Precios por confirmar. No se envía ningún pedido desde aquí. Si usas una imagen, adjunta el original al compartir la solicitud.</p></aside>
+<aside class="panel summary" id="tu-kit" aria-labelledby="summary"><header><h2 id="summary">Tu kit</h2><span class="badge" id="count" aria-live="polite">0 piezas</span></header><div id="list"></div><div class="output"><label class="field">Notas para la cotización <textarea id="notes" maxlength="500" rows="2" placeholder="Ej. nombre del evento o fecha de entrega"></textarea></label><section class="order" aria-labelledby="order-title"><h3 id="order-title">Cotiza tu kit</h3><p id="orderHint">Agrega un producto para preparar tu pedido.</p><button type="button" class="order-copy" id="copyOrder" hidden>Copiar pedido completo</button><a class="order-action" id="orderWhatsapp" role="link" aria-disabled="true" aria-describedby="orderHint" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.6 7.3L4 20l1-3.7a8.4 8.4 0 1 1 15.5-4.7Z"/><path d="M9.3 8.3c.7 2.8 2.2 4.4 5.1 5.1l.9-1.1 1.5.7c.1.8-.5 1.5-1.3 1.5-3.7-.2-6.5-3-6.7-6.7 0-.8.7-1.4 1.5-1.3l.7 1.5-1.1.9"/></svg><span>Pedir por WhatsApp</span></a><p class="assist" id="orderStatus" role="status" hidden></p><label class="field order-paste" id="manualOrder" hidden>Texto del pedido<textarea id="orderText" readonly rows="4"></textarea></label><p>Precios y entrega por confirmar. Si tienes un diseño, adjunta la imagen en el chat.</p></section><button type="button" class="secondary" id="download" disabled>Descargar solicitud</button></div></aside>
 </main>
 <footer class="foot">Tu kit se guarda en este navegador. Las imágenes solo se previsualizan y no se suben.</footer>
 <script>
@@ -106,6 +108,7 @@ function render(){
  const total=items.reduce((acc,x)=>acc+x.qty,0);
  q('count').textContent=total+' '+(total===1?'pieza':'piezas');
  q('download').disabled=!items.length;
+ updateWhatsapp(total);
  if(!items.length)list.append(node('p','Aún no agregas productos.','empty'));
  items.forEach((item,i)=>{
   const row=node('div','','line');row.append(node('h3',products[item.kind]+' × '+item.qty));
@@ -153,7 +156,50 @@ form.addEventListener('submit',e=>{
  q('notice').textContent=updating?'Cambios guardados.':products[selected]+' se agregó al kit.';
 });
 q('cancel').onclick=()=>selectProduct(selected);
-q('notes').addEventListener('input',persist);
+const whatsappTarget='https://wa.me/525516963284';
+let orderMessage='';
+function updateWhatsapp(total=items.reduce((n,item)=>n+item.qty,0)){
+ const link=q('orderWhatsapp'), hint=q('orderHint'), copy=q('copyOrder');
+ q('kitJump').textContent=total?'Ver mi kit ('+total+')':'Ver mi kit';
+ q('orderStatus').hidden=true; q('manualOrder').hidden=true;
+ if(!items.length){
+  orderMessage=''; link.removeAttribute('href');link.setAttribute('aria-disabled','true');copy.hidden=true;
+  link.querySelector('span').textContent='Pedir por WhatsApp';
+  hint.textContent='Agrega un producto para preparar tu pedido.';return;
+ }
+ const notes=q('notes').value.trim();
+ const lines=['Hola, me gustaría cotizar este pedido de Estudio del Kit:',''];
+ items.forEach((item,i)=>{
+  const details=describe(item);
+  lines.push((i+1)+'. '+products[item.kind]+' × '+item.qty);
+  if(details)lines.push(details);
+  lines.push('');
+ });
+ lines.push('Total: '+total+' '+(total===1?'pieza':'piezas'));
+ if(notes)lines.push('','Notas: '+notes);
+ orderMessage=lines.join('\n');
+ const url=new URL(whatsappTarget);
+ url.searchParams.set('text',orderMessage);
+ const tooLong=url.href.length>1900;
+ link.href=tooLong?whatsappTarget:url.href.replace(/\+/g,'%20');
+ link.removeAttribute('aria-disabled');
+ link.querySelector('span').textContent=tooLong?'Abrir WhatsApp':'Pedir por WhatsApp';
+ copy.hidden=!tooLong;
+ hint.textContent=tooLong?'Copia el pedido completo y pégalo al abrir el chat.':'Revisa el pedido en WhatsApp y envíalo cuando esté listo.';
+}
+q('copyOrder').addEventListener('click',async()=>{
+ const status=q('orderStatus');
+ try {
+  await navigator.clipboard.writeText(orderMessage);
+  status.textContent='Pedido copiado. Pégalo en el chat de WhatsApp.';
+ } catch {
+  const field=q('orderText');
+  field.value=orderMessage; q('manualOrder').hidden=false; field.focus();field.select();
+  status.textContent='Selecciona y copia el texto para pegarlo en WhatsApp.';
+ }
+ status.hidden=false;
+});
+q('notes').addEventListener('input',()=>{persist();updateWhatsapp();});
 q('download').onclick=()=>{
  if(!items.length)return;
  const content=['SOLICITUD DE COTIZACIÓN','Arma tu Kit','',...items.flatMap((x,i)=>[(i+1)+'. '+products[x.kind]+' × '+x.qty,describe(x),'']), 'Total de piezas: '+items.reduce((a,x)=>a+x.qty,0),'', 'Notas: '+(q('notes').value.trim()||'Sin notas'),'','Precios por confirmar. Si se indica un archivo de referencia, adjuntarlo al compartir esta solicitud.'].join('\n');
