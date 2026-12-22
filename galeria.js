@@ -9,7 +9,7 @@ const gallery = (() => {
     'Ultra de montaña','Electric Ribs','Trail Nocturno','Trail de montaña','Santa Claus',
     'Maratón en verde','Búho en relieve','San Silvestre','Listón rosa','5K y 13K',
     'Carrera 10K','Finisher','Pato Run','Coyote 10K','Calavera a color',
-    'Rueda de la fortuna','Calavera con listón','Medalla naranja con listón','Diseño geométrico','Ciclotón',
+    'Torito con fuegos artificiales','Calavera con listón','Medalla naranja con listón','Diseño geométrico','Ciclotón',
     'Monarca','Carrera atlética · frente','Carrera atlética · reverso','Pieza giratoria · reverso','Pieza giratoria · frente',
     'Armadillo Ultra','Diseño rojo en relieve','Estrella con centro verde','Cuerpo al límite','Colibrí calado'
   ];
@@ -81,7 +81,7 @@ const gallery = (() => {
   el('clearPhoto').onclick=()=>{setRef(0);showReference=false;drawStage();};
   return {
     open:display,
-    reset(isMedal,value){setRef(isMedal?titles.findIndex((_,i)=>title(i+1)===value)+1:0);},
+    reset(isMedal,value){setRef(isMedal?titles.findIndex((_,i)=>title(i+1)===value||(i===40&&value?.startsWith('M41 · ')))+1:0);},
     reference:()=>ref?title(ref):'',
     photoName:()=>titles[(ref||7)-1]
   };
