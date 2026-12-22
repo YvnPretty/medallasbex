@@ -19,7 +19,51 @@ const gallery = (() => {
   const url = (n,small=false) => 'medallas/' + code(n).slice(1) + (small?'-mini':'') + '.webp';
   const title = n => code(n) + ' · ' + titles[n-1];
   const order = [40,5,46,6,24,23,...titles.map((_,i)=>i+1).filter(n=>![40,5,46,6,24,23].includes(n))];
-  let current=40, ref=0;
+  let current=40, ref=0, gridScroll=0, direction=1;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function animate(photo){
+    if(reduced.matches||!photo.animate)return;
+    photo.getAnimations().forEach(a=>a.cancel());
+    photo.animate([
+      {opacity:.25,transform:'translateX('+direction*7+'%) scale(1.06)'},
+      {opacity:1,transform:'translateX(0) scale(1)'}
+    ],{duration:420,easing:'cubic-bezier(.2,.77,.22,1)'});
+  }
+  for(const id of ['mainPhoto','zoomPhoto']){
+    const image=el(id);
+    image.onload=()=>{animate(image);el('usePhoto').disabled=ref===current;};
+    image.onerror=()=>{
+      if(image.getAttribute('src')===url(current))image.src=url(current,true);
+      else image.alt='No se pudo cargar la foto. Intenta con otra referencia.';
+    };
+  }
+  for(const id of ['photoFrame','zoom']){
+    const frame=el(id);
+    let first,swiped=false;
+    frame.addEventListener('touchstart',ev=>{
+      first=ev.touches.length===1?ev.touches[0]:null;swiped=false;
+    },{passive:true});
+    frame.addEventListener('touchend',ev=>{
+      if(!first)return;
+      const dx=ev.changedTouches[0].clientX-first.clientX;
+      const dy=ev.changedTouches[0].clientY-first.clientY;
+      first=null;
+      if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.35){
+        swiped=true;move(dx<0?1:-1);
+      }
+    },{passive:true});
+    frame.addEventListener('click',ev=>{
+      if(swiped&&ev.detail){ev.preventDefault();ev.stopPropagation();swiped=false;}
+    },true);
+    frame.addEventListener('touchcancel',()=>{first=null;});
+  }
+  el('medalPhotos').onkeydown=e=>{
+    if(['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();move(e.key==='ArrowRight'?1:-1);
+      if(!el('medalPhotos').contains(document.activeElement))el('expandPhoto').focus({preventScroll:true});
+    }
+  };
+
   function mode(photos) {
     el('medalPhotos').hidden=!photos;
     el('designStage').hidden=photos;
@@ -34,7 +78,7 @@ const gallery = (() => {
     button.setAttribute('aria-current',n===current);
     const img=new Image();img.alt='';img.loading='lazy';img.src=url(n,true);button.append(img);
     if(grid){const tag=document.createElement('span');tag.textContent=code(n);button.append(tag);}
-    button.onclick=()=>{show(n);if(grid)zoom();else el('strip').querySelector('[aria-current=true]').focus({preventScroll:true});};
+    button.onclick=()=>{if(grid)gridScroll=dialog.scrollTop;show(n);if(grid)zoom();else el('strip').querySelector('[aria-current=true]').focus({preventScroll:true});};
     return button;
   }
   function updateRef(){
@@ -43,7 +87,9 @@ const gallery = (() => {
     el('usePhoto').textContent=ref===current?'Referencia seleccionada ✓':'Usar como referencia';
     el('usePhoto').disabled=ref===current;
   }
-  function show(n){
+  function show(n,step){
+    direction=step||Math.sign(order.indexOf(n)-order.indexOf(current))||1;
+    el('position').textContent=String(order.indexOf(n)+1).padStart(2,'0')+' / '+order.length;
     current=n;
     el('mainPhoto').src=url(n);el('mainPhoto').alt='Medalla · '+title(n);
     el('photoFrame').style.setProperty('--image','url("'+url(n,true)+'")');
@@ -58,17 +104,23 @@ const gallery = (() => {
     el('photoGrid').hidden=true; el('zoom').hidden=false;el('chooseView').hidden=false;
     el('catalogTitle').textContent=title(current);
     el('zoomPhoto').src=url(current);el('zoomPhoto').alt=title(current);
+    el('backGrid').hidden=false;
     if(!dialog.open)dialog.showModal();
-    dialog.scrollTop=0;el('closeCatalog').focus({preventScroll:true});
+    dialog.scrollTop=0;
+    if(!el('zoom').contains(document.activeElement))el('closeCatalog').focus({preventScroll:true});
   }
-  function move(step){show(order[(order.indexOf(current)+step+order.length)%order.length]);}
-  el('allPhotos').onclick=()=>{
+  function move(step){show(order[(order.indexOf(current)+step+order.length)%order.length],step);}
+  el('backGrid').onclick=()=>openGrid(gridScroll);
+  el('allPhotos').onclick=()=>openGrid(0);
+  function openGrid(scroll){
+    el('backGrid').hidden=true;
     el('catalogTitle').textContent='Medallas · 55 fotos';
     el('photoGrid').hidden=false;el('zoom').hidden=true;el('chooseView').hidden=true;
     el('photoGrid').replaceChildren(...order.map(n=>thumb(n,true)));
-    dialog.showModal();dialog.scrollTop=0;
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=scroll;el('closeCatalog').focus({preventScroll:true});
   };
-  el('expandPhoto').onclick=zoom;
+  el('expandPhoto').onclick=()=>{gridScroll=0;zoom();};
   el('closeCatalog').onclick=el('chooseView').onclick=()=>dialog.close();
   for(const btn of document.querySelectorAll('.photo-nav'))btn.onclick=()=>move(btn.classList.contains('next')?1:-1);
   dialog.onkeydown=e=>{if(!el('zoom').hidden&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowRight'?1:-1);};
