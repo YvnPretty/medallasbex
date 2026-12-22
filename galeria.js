@@ -48,8 +48,8 @@ const gallery = (() => {
     const img=new Image();img.alt=titles[n-1];img.decoding='async';
     img.loading=index<10?'eager':'lazy';
     img.src=url(n,true);
-    img.srcset=url(n,true)+' 320w, '+url(n)+' 1500w';
-    img.sizes='(max-width:599px) 46vw,(max-width:949px) 30vw,(max-width:1240px) 23vw, 18vw';
+    const gridUrl='medallas/'+code(n).slice(1)+'-grid.webp';
+    img.srcset=url(n,true)+' 1x, '+gridUrl+' 2x';
     const name=document.createElement('span');name.textContent=titles[n-1];
     const number=document.createElement('small');number.textContent=code(n);
     b.append(img,name,number);

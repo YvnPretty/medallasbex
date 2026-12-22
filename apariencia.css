@@ -16,7 +16,8 @@
  --glowA:#a5763b40;--glowB:#416d7859;--glowC:#816e5333;
 }
 html{background-color:var(--base)}
-body{color:var(--ink);background:radial-gradient(ellipse at 11% 8%,var(--glowA),transparent 47%),radial-gradient(ellipse at 94% 60%,var(--glowB),transparent 53%),radial-gradient(ellipse at 40% 100%,var(--glowC),transparent 50%),var(--base);background-attachment:fixed}
+body{color:var(--ink);isolation:isolate;background:var(--base)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none; background:radial-gradient(ellipse at 11% 8%,var(--glowA),transparent 47%),radial-gradient(ellipse at 94% 60%,var(--glowB),transparent 53%),radial-gradient(ellipse at 40% 100%,var(--glowC),transparent 50%),var(--base);transform:translateZ(0)}
 body>header{background:var(--top);color:var(--ink);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);box-shadow:0 1px 0 var(--line)}
 .hero{gap:12px;padding-block:15px}
 .wordmark span{color:var(--foil)}
@@ -107,3 +108,12 @@ body[data-view=edit] .layout{gap:clamp(16px,2vw,32px);max-width:1240px}
 .layout #clearPhoto,.layout #returnGallery{background:var(--control);color:var(--ink)}
 .layout .order-action[aria-disabled=true]{background:var(--control);color:var(--muted)}
 .layout .panel .med-spec .measure button:not([aria-pressed=true]){background:var(--control);color:var(--ink)}
+
+/* Keep the moving grid independent of backdrop sampling in the sticky header. */
+body[data-view=browse]>header{
+ background:linear-gradient(115deg,var(--reflection),transparent 70%),color-mix(in srgb,var(--base) 88%,transparent);
+ -webkit-backdrop-filter:none;backdrop-filter:none
+}
+body[data-view=browse] .themePicker{-webkit-backdrop-filter:none;backdrop-filter:none}
+#photoGrid .piece{transition:none;filter:none}
+#photoGrid .piece img{box-shadow:none;transition:transform .2s ease-out}
