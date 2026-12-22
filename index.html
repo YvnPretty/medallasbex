@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Personaliza los productos de tu evento y prepara tu solicitud de cotización.">
-<title>Estudio del Kit | Arma tu Kit</title><meta name="kit-version" content="galeria-glass-v3">
+<title>Estudio del Kit | Arma tu Kit</title><meta name="kit-version" content="catalogo-v4">
 <style>
 :root{color-scheme:light;--ink:#101b21;--muted:#4c5c62;--line:#d6e0df;--green:#e2fa75;--bg:#f2f6f5;--dark:#10242a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.46 system-ui,sans-serif}header{background:var(--dark);color:white}.hero{max-width:1200px;margin:auto;padding:30px 26px 40px;position:relative}.brand{font-size:.78rem;letter-spacing:.15em;color:var(--green);font-weight:800}.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1;letter-spacing:-.065em;margin:26px 0 10px}.hero p{color:#cedbdc;margin:0;max-width:36rem}.layout{max-width:1200px;margin:auto;padding:26px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(295px,1fr);gap:22px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}.panel+.panel{margin-top:16px}h2,h3,p{margin-top:0}h2{font-size:1.32rem;letter-spacing:-.035em;margin-bottom:4px}h3{font-size:1rem;margin-bottom:4px}.muted{color:var(--muted);font-size:.9rem}.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category{line-height:1.15;min-height:52px;padding:8px;font-size:.9rem}.category[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0 18px}.field{display:grid;gap:5px;margin:0;font-weight:650;font-size:.9rem;min-width:0}.full{grid-column:1/-1}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;min-width:0;background:white;border:1px solid #aebfbc;border-radius:8px;padding:9px;color:var(--ink);min-height:44px}input[type=file]{padding:7px}textarea{resize:vertical}button{cursor:pointer;background:white;border:1px solid #aebfbc;padding:10px 14px;border-radius:9px;font-weight:750;color:var(--ink);min-height:43px}button.primary{background:var(--green);border-color:#a8bf48}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid #167665;outline-offset:2px}.notice{margin:12px 0 0;font-size:.9rem;color:#185e4e;min-height:1.3em}.summary{position:sticky;top:15px}.summary header{background:none;color:inherit;display:flex;justify-content:space-between;gap:10px;align-items:start}.badge{background:#e8efed;border-radius:100px;padding:3px 10px;white-space:nowrap;font-size:.8rem;font-weight:740}.empty{padding:20px 12px;border:1px dashed #b4c5c1;border-radius:9px;color:var(--muted);margin:10px 0 14px}.line{padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.line p{font-size:.91rem;color:var(--muted);margin:0 0 8px}.line button{font-size:.83rem;padding:6px 10px;min-height:36px;margin-right:6px}.output{display:grid;gap:8px;margin-top:15px}.estimate{margin:12px 0 0}.preview{max-width:140px;max-height:105px;object-fit:contain;border:1px solid var(--line);border-radius:8px}.foot{max-width:1200px;margin:auto;padding:0 26px 25px;color:var(--muted);font-size:.9rem}@media(max-width:740px){.layout{grid-template-columns:1fr;padding:14px;gap:14px}.panel{padding:15px}.summary{position:static}.hero{padding:23px 15px 29px}.hero h1{margin:18px 0 8px}.foot{padding:0 14px 18px}}@media(max-width:350px){.categories{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
 
@@ -18,48 +18,69 @@ body{background:var(--bg)}
 @media(max-width:650px){.kit-jump{display:inline-flex;align-items:center;min-height:44px;flex:none;padding:8px 10px;border:1px solid #f6cadf;border-radius:100px;color:#fff4f8;text-decoration:none;font-size:.85rem;font-weight:750}.hero{gap:9px}.order{padding:12px}.order-action{min-height:48px}}
 .asset{min-width:0;border:1px solid #d9b6ca;background:#fff9fc;border-radius:12px;padding:10px}.asset .field,.asset p{margin:0;overflow-wrap:anywhere}.asset input{width:100%;min-width:0}.asset img{max-height:110px;max-width:100%;object-fit:contain;display:block;margin:5px 0}.artwork{margin:0 18px 14px;padding:10px;border-radius:12px;background:#fff9fc;border:1px solid #e3d0da}.artwork figcaption{font-size:.82rem;color:#593d4c;font-weight:750;overflow-wrap:anywhere}.artwork img{display:block;max-height:215px;max-width:100%;margin:5px auto;object-fit:contain}.product-message{grid-column:1/-1;margin:1px 0;border-left:3px solid #d9a92f;border-radius:4px;background:#fff6df;color:#5b4420;padding:8px 10px;font-size:.84rem}.order-links,.order-files{display:grid;gap:5px}.order-alt{min-height:44px;display:grid;place-items:center;text-align:center;border:1px solid #b4cfbe;border-radius:9px;padding:7px;color:#0c6244;background:#fff;font-weight:700;font-size:.85rem;text-decoration:none}.order-alt:hover{text-decoration:underline}.order-files button{min-height:44px;text-align:left;overflow-wrap:anywhere;background:white;font-size:.82rem}
 </style>
-<link rel="stylesheet" href="galeria.css?v=3">
-<link rel="stylesheet" href="estudio.css?v=3">
+<link rel="stylesheet" href="estudio.css?v=4">
+<link rel="stylesheet" href="galeria.css?v=4">
 </head>
-<body>
-<header><div class="hero"><div class="identity"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M9 5h11l7 13-8 5zM28 5h11L29 23l-7-5z" fill="#bad0ff"/><circle cx="24" cy="30" r="13" fill="none" stroke="white" stroke-width="3"/><path d="m24 21 2.5 6 6.5 1-5 4.3 1.4 6-5.4-3.4-5.4 3.4 1.4-6-5-4.3 6.5-1Z" fill="#fff"/></svg><div><span class="brand">FABRIK2</span><h1>Estudio del Kit</h1></div></div><p>Personaliza los productos de tu evento y solicita una cotización.</p><a class="kit-jump" id="kitJump" href="#tu-kit">Ver mi kit</a></div></header>
-<main class="layout">
-<nav class="selector" aria-label="Elige un producto"><div class="categories" id="categories" aria-label="Productos"></div></nav>
-<section class="stage" aria-labelledby="stageTitle">
-<div class="stage-head"><p id="stageLabel">Vista previa en vivo</p><h2 id="stageTitle">Medallas</h2></div>
-<div id="medalTools" role="group" aria-label="Vista de medallas">
-  <button id="showPhotos" type="button" aria-pressed="true">Fotos reales</button>
-  <button id="showModel" type="button" aria-pressed="false">Mi diseño</button>
-</div>
-<div class="photos" id="medalPhotos">
-  <div class="photo-frame" id="photoFrame"><span id="position"></span><span class="magnify" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
-    <button id="expandPhoto" type="button" aria-label="Ampliar foto"><img id="mainPhoto" alt="" fetchpriority="high"></button>
-    <button type="button" class="photo-nav prev" aria-label="Foto anterior">‹</button>
-    <button type="button" class="photo-nav next" aria-label="Foto siguiente">›</button>
+<body data-view="browse">
+<div id="welcome" hidden>
+  <div class="welcome-inner">
+    <svg viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path pathLength="1" d="M47 54 22 10h26l12 22 12-22h26L73 54M60 32l-9 17"/>
+      <circle pathLength="1" cx="60" cy="89" r="37"/>
+      <path pathLength="1" d="m60 66 7 15 17 2-13 12 4 16-15-8-15 8 4-16-13-12 17-2Z"/>
+    </svg>
+    <strong>Bienvenido</strong><span>FABRIK2</span>
   </div>
-  <div class="photo-info"><div aria-live="polite"><strong id="photoName"></strong><span id="photoCode"></span></div><button id="allPhotos" type="button">Ver las 55 fotos</button></div>
-  <div id="strip"></div>
-  <div class="photo-actions"><button class="primary" id="usePhoto" type="button">Usar como referencia</button></div>
+  <button id="skipWelcome" type="button">Omitir →</button>
 </div>
+<script>
+(()=>{
+ const intro=document.getElementById('welcome');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash)return;
+ try{if(sessionStorage.getItem('fabrik-welcome'))return;sessionStorage.setItem('fabrik-welcome','1');}catch{}
+ const finish=()=>{intro.hidden=true;document.removeEventListener('keydown',finish)};
+ intro.hidden=false;
+ intro.onclick=finish;document.addEventListener('keydown',finish);
+ setTimeout(finish,2100);
+})();
+</script>
+<header><div class="hero"><div class="identity"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M9 5h11l7 13-8 5zM28 5h11L29 23l-7-5z" fill="#bad0ff"/><circle cx="24" cy="30" r="13" fill="none" stroke="white" stroke-width="3"/><path d="m24 21 2.5 6 6.5 1-5 4.3 1.4 6-5.4-3.4-5.4 3.4 1.4-6-5-4.3 6.5-1Z" fill="#fff"/></svg><div><span class="brand">FABRIK2</span><h1>Estudio del Kit</h1></div></div><nav id="navigation" aria-label="Secciones">
+  <button data-page="browse" aria-pressed="true">Medallas</button>
+  <button data-page="clothes">Ropa y accesorios</button>
+  <button data-page="award">Reconocimientos</button>
+  <button data-page="med">Personaliza tu medalla</button>
+  <button data-page="kit" id="kitJump">Tu kit</button>
+</nav></div></header>
+<main class="layout">
+<section id="clothes" hidden><h2>Ropa y accesorios</h2><div id="categories" class="categories"></div></section>
+<section id="collection" aria-labelledby="collectionTitle">
+ <div class="collection-title"><h2 id="collectionTitle">Medallas</h2>
+ <span>55 fotos</span></div>
+ <div id="photoGrid"></div>
+</section>
+<section class="stage" aria-labelledby="stageTitle" hidden>
+<button type="button" id="moreClothes" hidden>‹ Ropa y accesorios</button><div class="stage-head"><p id="stageLabel">Vista previa</p><h2 id="stageTitle">Medallas</h2></div>
+<div id="selectedView" hidden><img id="selectedImage" alt=""><button type="button" id="viewModel">Ver simulación</button></div>
+<button type="button" id="viewRef" hidden>Ver referencia</button>
 <div id="designStage">
 <svg id="render" role="img" aria-label="Ilustración del producto" viewBox="0 0 420 300"></svg>
 <figure class="artwork" id="artwork" hidden><figcaption id="artworkLabel"></figcaption><img id="artworkImage" alt="Diseño completo cargado"></figure><div class="stage-foot"><p id="stageMeta">Ilustración de referencia</p><button type="button" class="flip" id="flip" hidden>Ver reverso</button></div>
 </div></section>
-<section class="panel editor" aria-labelledby="custom"><h2 id="custom">Personaliza tu producto</h2><div id="chosenPhoto" hidden><span id="refName"></span><button type="button" id="clearPhoto">Quitar</button></div><form id="product"><div id="fields" class="grid"></div><button type="submit" class="primary" id="add">Agregar al kit</button> <button type="button" id="cancel" hidden>Cancelar edición</button></form><p class="notice" id="notice" role="status"></p></section>
-<aside class="panel summary" id="tu-kit" aria-labelledby="summary"><header><h2 id="summary">Tu kit</h2><span class="badge" id="count" aria-live="polite">0 piezas</span></header><div id="list"></div><div class="output"><label class="field">Especificaciones <textarea id="notes" maxlength="500" rows="2" placeholder="Ej. nombre del evento o fecha de entrega"></textarea></label><label class="field">Correo de contacto (opcional)<input id="email" type="email" pattern=".+@.+[.].+" autocomplete="email" maxlength="254" placeholder="correo@ejemplo.com"></label><section class="order" aria-labelledby="order-title"><h3 id="order-title">Cotiza tu kit</h3><p id="orderHint">Tu solicitud estará lista cuando agregues un producto.</p><a class="order-action" id="orderWhatsapp" role="link" aria-disabled="true" aria-describedby="orderHint" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.6 7.3L4 20l1-3.7a8.4 8.4 0 1 1 15.5-4.7Z"/><path d="M9.3 8.3c.7 2.8 2.2 4.4 5.1 5.1l.9-1.1 1.5.7c.1.8-.5 1.5-1.3 1.5-3.7-.2-6.5-3-6.7-6.7 0-.8.7-1.4 1.5-1.3l.7 1.5-1.1.9"/></svg><span>Cotizar por WhatsApp</span></a><div class="order-links" id="orderLinks" hidden><a class="order-alt" id="orderWeb" target="_blank" rel="noopener noreferrer">Abrir WhatsApp Web</a><a class="order-alt" id="orderDesktop">Abrir aplicación de escritorio (pegar texto)</a><button type="button" class="order-copy" id="copyOrder">Copiar pedido completo</button></div><p class="assist" id="orderStatus" role="status" hidden></p><label class="field order-paste" id="manualOrder" hidden>Texto del pedido<textarea id="orderText" readonly rows="4"></textarea></label><p>Precios y entrega por confirmar. Adjunta tus archivos en WhatsApp.</p><div class="order-files" id="orderFiles" hidden></div></section><button type="button" class="secondary" id="download" disabled>Descargar solicitud</button></div></aside>
+<section class="panel editor" hidden aria-labelledby="custom"><h2 id="custom">Personaliza tu producto</h2><div id="chosenPhoto" hidden><span id="refName"></span><button type="button" id="clearPhoto">Quitar</button></div><form id="product"><div id="fields" class="grid"></div><button type="submit" class="primary" id="add">Agregar al kit</button> <button type="button" id="cancel" hidden>Cancelar edición</button></form><p class="notice" id="notice" role="status"></p></section>
+<aside class="panel summary" hidden id="tu-kit" aria-labelledby="summary"><header><h2 id="summary">Tu kit</h2><span class="badge" id="count" aria-live="polite">0 piezas</span></header><div id="list"></div><div class="output"><label class="field">Especificaciones <textarea id="notes" maxlength="500" rows="2" placeholder="Ej. nombre del evento o fecha de entrega"></textarea></label><label class="field">Correo de contacto (opcional)<input id="email" type="email" pattern=".+@.+[.].+" autocomplete="email" maxlength="254" placeholder="correo@ejemplo.com"></label><section class="order" aria-labelledby="order-title"><h3 id="order-title">Cotiza tu kit</h3><p id="orderHint">Tu solicitud estará lista cuando agregues un producto.</p><a class="order-action" id="orderWhatsapp" role="link" aria-disabled="true" aria-describedby="orderHint" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.6 7.3L4 20l1-3.7a8.4 8.4 0 1 1 15.5-4.7Z"/><path d="M9.3 8.3c.7 2.8 2.2 4.4 5.1 5.1l.9-1.1 1.5.7c.1.8-.5 1.5-1.3 1.5-3.7-.2-6.5-3-6.7-6.7 0-.8.7-1.4 1.5-1.3l.7 1.5-1.1.9"/></svg><span>Cotizar por WhatsApp</span></a><div class="order-links" id="orderLinks" hidden><a class="order-alt" id="orderWeb" target="_blank" rel="noopener noreferrer">Abrir WhatsApp Web</a><a class="order-alt" id="orderDesktop">Abrir aplicación de escritorio (pegar texto)</a><button type="button" class="order-copy" id="copyOrder">Copiar pedido completo</button></div><p class="assist" id="orderStatus" role="status" hidden></p><label class="field order-paste" id="manualOrder" hidden>Texto del pedido<textarea id="orderText" readonly rows="4"></textarea></label><p>Precios y entrega por confirmar. Adjunta tus archivos en WhatsApp.</p><div class="order-files" id="orderFiles" hidden></div></section><button type="button" class="secondary" id="download" disabled>Descargar solicitud</button></div><button id="returnGallery" type="button">Volver a medallas</button></aside>
 </main>
-<footer class="foot">Tu kit se guarda en este navegador. Los archivos quedan en este dispositivo y se comparten solo cuando tú los adjuntas.</footer>
+<footer class="foot" hidden>Tu kit se guarda en este navegador. Los archivos quedan en este dispositivo y se comparten solo cuando tú los adjuntas.</footer>
 <dialog id="catalog" aria-labelledby="catalogTitle">
-  <div class="catalog-head"><button type="button" id="backGrid">‹ Fotos</button><h2 id="catalogTitle">Medallas</h2><button type="button" id="closeCatalog">Cerrar</button></div>
-  <div id="photoGrid"></div>
-  <div id="zoom" hidden>
+  <div id="zoom">
     <img id="zoomPhoto" alt="">
+    <button type="button" id="closeCatalog" aria-label="Cerrar">×</button>
     <button type="button" class="photo-nav prev" aria-label="Foto anterior">‹</button>
     <button type="button" class="photo-nav next" aria-label="Foto siguiente">›</button>
   </div>
-  <button type="button" id="chooseView" hidden>Ver en el estudio</button>
+  <div class="photo-caption"><div aria-live="polite"><span id="position"></span><h2 id="catalogTitle"></h2></div>
+  <button type="button" id="chooseView">Personalizar →</button></div>
 </dialog>
-<script src="galeria.js?v=3"></script>
+<script src="galeria.js?v=4"></script>
 <script>
 'use strict';
 const products={med:'Medallas',tee:'Playeras',wind:'Rompevientos',award:'Reconocimientos',sock:'Calcetas',mask:'Bandanas',bib:'Números de corredor',bag:'Morral'};
@@ -185,12 +206,12 @@ function setFields(item){
  gallery.reset(selected==='med',item?.details?.reference);
  if(item){
    q('qty').value=item.qty;
-   for(const [key,val] of Object.entries(item.details)) if(q(key))q(key).value=val;
+   for(const [key,val] of Object.entries(item.details)) if(q(key)&&fields.contains(q(key)))q(key).value=val;
    if(selected==='med')for(const radio of fields.querySelectorAll('input[name="side"]'))radio.checked=radio.value===item.details.side;
  }
- q('add').textContent=item?'Guardar cambios':'Agregar al kit';
- q('cancel').hidden=!item;
- q('custom').textContent=item?'Editar producto':'Personaliza tu '+({med:'medalla',tee:'playera',wind:'rompevientos',award:'reconocimiento',sock:'par de calcetas',mask:'bandana',bib:'número',bag:'morral'})[selected];
+ q('add').textContent=editing!==null?'Guardar cambios':'Agregar al kit';
+ q('cancel').hidden=editing===null;
+ q('custom').textContent=editing!==null?'Editar producto':'Personaliza tu '+({med:'medalla',tee:'playera',wind:'rompevientos',award:'reconocimiento',sock:'par de calcetas',mask:'bandana',bib:'número',bag:'morral'})[selected];
  conditions();restorePreviews();
 }
 function toggle(w,id,on,required){
@@ -213,19 +234,82 @@ function describe(item){
  return parts.join(' · ');
 }
 function node(tag,text,cls){const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el;}
-function selectProduct(kind){selected=kind;editing=null;setFields();renderCategories();q('notice').textContent='';}
+const drafts=new Map();
+let galleryY=0,hoverTimer;
+const tabs=[...document.querySelectorAll('#navigation button')];
+function view(name){
+ clearTimeout(hoverTimer);
+ const last=document.body.dataset.view;
+ if(last==='browse'&&name!=='browse')galleryY=scrollY;
+ document.body.dataset.view=name;
+ const edit=name==='edit',kit=name==='kit',browse=name==='browse';
+ q('collection').hidden=!browse;
+ q('clothes').hidden=name!=='clothes';
+ document.querySelector('.stage').hidden=!edit;
+ document.querySelector('.editor').hidden=!edit;
+ q('tu-kit').hidden=!kit;
+ document.querySelector('.foot').hidden=!kit||!items.length;
+ document.querySelector('.output').hidden=!items.length;
+ const active=edit?(selected==='med'?'med':selected==='award'?'award':'clothes'):name;
+ for(const tab of tabs)tab.setAttribute('aria-pressed',tab.dataset.page===active);
+ q('moreClothes').hidden=active!=='clothes'||!edit;
+ if(last!==name||edit){
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.querySelector('main').animate){
+     const main=document.querySelector('main');
+     main.getAnimations().forEach(a=>a.cancel());
+     main.animate([{opacity:.22,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:270,easing:'ease-out'});
+   }
+   window.scrollTo(0,browse?galleryY:0);
+ }
+}
+function saveDraft(){
+ const details=Object.fromEntries(new FormData(form));
+ for(const key of Object.keys(details))if(details[key] instanceof File)delete details[key];
+ if(gallery.reference())details.reference=gallery.reference();
+ drafts.set(selected,{details,qty:q('qty').value,assets,original:items[editing]});
+ assets={};
+}
+function selectProduct(kind){
+ if(kind!==selected){
+   saveDraft();
+   selected=kind;
+   const draft=drafts.get(kind);
+   drafts.delete(kind);
+   editing=draft?.original&&items.includes(draft.original)?items.indexOf(draft.original):null;
+   setFields(draft);
+   q('notice').textContent='';
+ }
+ view('edit');
+}
+function switchTab(key){
+ if(key==='med'||key==='award')selectProduct(key);
+ else view(key);
+}
+for(const tab of tabs){
+ tab.onclick=()=>switchTab(tab.dataset.page);
+ tab.onpointerenter=e=>{
+   clearTimeout(hoverTimer);
+   if(e.pointerType==='mouse'&&matchMedia('(hover:hover)').matches&&!q('catalog').open&&q('welcome').hidden)
+     hoverTimer=setTimeout(()=>switchTab(tab.dataset.page),235);
+ };
+ tab.onpointerleave=()=>clearTimeout(hoverTimer);
+}
+q('moreClothes').onclick=()=>view('clothes');
+q('returnGallery').onclick=()=>view('browse');
 function renderCategories(){
  q('categories').replaceChildren();
- for(const [key,label] of Object.entries(products)){
-  const b=node('button',label,'category');b.prepend(icon(key));b.type='button';b.setAttribute('aria-pressed',String(key===selected));
-  b.onclick=()=>{if(key!==selected){selectProduct(key);Array.from(q('categories').children).find(el=>el.textContent===label)?.focus();}};q('categories').append(b);
+ for(const key of ['tee','wind','sock','mask','bib','bag']){
+   const button=node('button',products[key],'category');
+   button.prepend(icon(key));button.type='button';
+   button.onclick=()=>selectProduct(key);
+   q('categories').append(button);
  }
 }
 function render(){
  const list=q('list');list.replaceChildren();
  const total=items.reduce((acc,x)=>acc+x.qty,0);
  q('count').textContent=total+' '+(total===1?'pieza':'piezas');
- updateWhatsapp(total);renderFiles();
+ updateWhatsapp(total);renderFiles();document.querySelector('.output').hidden=!items.length;
  if(!items.length){const empty=node('p','Tu kit está vacío.','empty');empty.prepend(icon('bag'));list.append(empty);}
  items.forEach((item,i)=>{
   const row=node('div','','line');row.append(node('h3',products[item.kind]+' × '+item.qty));
@@ -237,11 +321,11 @@ function render(){
   for(const b of [edit,remove])b.type='button';
   edit.setAttribute('aria-label','Editar '+products[item.kind]+' del renglón '+(i+1));
   remove.setAttribute('aria-label','Quitar '+products[item.kind]+' del renglón '+(i+1));
-  edit.onclick=()=>{selected=item.kind;editing=i;setFields(item);renderCategories();q('notice').textContent='';q('qty').focus();};
+  edit.onclick=()=>{if(selected!==item.kind)saveDraft();drafts.delete(item.kind);selected=item.kind;editing=i;setFields(item);renderCategories();q('notice').textContent='';view('edit');q('qty').focus({preventScroll:true});};
   remove.onclick=()=>{
-    const removed=items.splice(i,1)[0];for(const a of Object.values(removed.assets||{}))forget(a.id);
+    const removed=items.splice(i,1)[0];if(drafts.get(removed.kind)?.original===removed)drafts.delete(removed.kind);for(const a of Object.values(removed.assets||{}))forget(a.id);
     if(editing===i){editing=null;setFields();}else if(editing!==null&&editing>i)editing--;
-    persist();render();q('notice').textContent='Producto quitado del kit.';q('add').focus({preventScroll:true});
+    persist();render();view('kit');q('notice').textContent='Producto quitado del kit.';q('returnGallery').focus({preventScroll:true});
   };
   row.append(edit,remove);list.append(row);
  });
@@ -300,16 +384,16 @@ form.addEventListener('submit',e=>{
  if(updating){for(const a of Object.values(items[editing].assets||{}))outdated.push(a.id);items[editing]=item;}
  else items.push(item);
  outdated.forEach(forget);
- editing=null;persist();render();setFields();
+ editing=null;persist();render();setFields();view('kit');
  q('notice').textContent=updating?'Cambios guardados.':products[selected]+' se agregó al kit.';
 });
-q('cancel').onclick=()=>selectProduct(selected);
+q('cancel').onclick=()=>{editing=null;setFields();view('kit');};
 const whatsappTarget='https://wa.me/525516963284';
 const phone=new URL(whatsappTarget).pathname.slice(1);
 let orderMessage='';
 function updateWhatsapp(total=items.reduce((n,item)=>n+item.qty,0)){
  const link=q('orderWhatsapp'),hint=q('orderHint'),controls=q('orderLinks'),email=q('email');
- q('kitJump').textContent=total?'Ver mi kit ('+total+')':'Ver mi kit';
+ q('kitJump').textContent=total?'Tu kit ('+total+')':'Tu kit';
  q('orderStatus').hidden=true;q('manualOrder').hidden=true;
  const canSend=items.length&&email.validity.valid;
  q('download').disabled=!canSend;controls.hidden=!canSend;
@@ -437,7 +521,7 @@ form.addEventListener('invalid',e=>{q('notice').textContent='Revisa los campos m
 form.addEventListener('input',()=>{q('notice').textContent='';});
 q('email').addEventListener('input',()=>q('email').setAttribute('aria-invalid',!q('email').validity.valid));
 
-renderCategories();setFields();render();
+renderCategories();setFields();render();view('browse');
 </script>
 </body>
 </html>
