@@ -2,7 +2,7 @@
 const gallery = (() => {
   const titles = [
     'Ángel de la Independencia','Templo en relieve','Trail La Ahumada','Mini maratón','México en relieve',
-    'Penacho en relieve','Guerrero Jaguar','Pista en cobre','XXII Torneo en cobre','Escudos en cobre',
+    'Máscara en relieve','La Ruta de los Dioses','Pista en cobre','XXII Torneo en cobre','Escudos en cobre',
     'Atletismo en arco','Carrera invernal','Calavera calada','Perfil con penacho','Placa deportiva',
     'Camiseta en relieve','XXII Torneo en dorado','Escudos en dorado','Medalla circular con texto','Ciclismo en relieve',
     'Reto con ciclista','Tres acabados metálicos','Diseño floral','Trail del Coyote','Aniversario con flores',
@@ -19,7 +19,7 @@ const gallery = (() => {
   const url = (n,small=false) => 'medallas/' + code(n).slice(1) + (small?'-mini':'') + '.webp';
   const title = n => code(n) + ' · ' + titles[n-1];
   const ratios=[0.72267, 0.94, 0.75, 0.85, 0.872, 0.80533, 0.84333, 0.81933, 0.794, 0.88133, 0.85, 0.92533, 0.8, 0.826, 0.80533, 0.75, 0.834, 0.888, 0.81133, 0.88133, 0.81533, 0.54733, 0.89733, 0.87933, 0.75, 0.75, 0.82667, 0.97467, 0.82667, 0.93733, 0.85267, 0.89467, 0.828, 0.89, 0.884, 0.8, 0.75, 0.90733, 1.0745, 0.84533, 0.91, 0.81067, 0.75, 0.896, 0.9, 0.92, 0.75, 0.75, 1.08303, 1.0745, 1.0699, 0.94933, 0.85467, 0.88133, 0.946];
-  const order = [40,5,46,6,24,23,...titles.map((_,i)=>i+1).filter(n=>![40,5,46,6,24,23].includes(n))];
+  const order = [6,5,23,14,40,24,...titles.map((_,i)=>i+1).filter(n=>![6,5,23,14,40,24].includes(n))];
   let current=40,ref=0,sequence=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const zoom=el('zoom'),photo=el('zoomPhoto');
@@ -89,6 +89,7 @@ const gallery = (() => {
   el('viewModel').onclick=()=>preview();
   el('viewRef').onclick=()=>preview(true);
   return {
+    open:display,
     reset(isMedal,value){setRef(isMedal?titles.findIndex((_,i)=>title(i+1)===value)+1:0);},
     reference:()=>ref?title(ref):'',
     preview
