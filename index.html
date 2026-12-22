@@ -3,7 +3,22 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Personaliza los productos de tu evento y prepara tu solicitud de cotización.">
-<title>FABRIK2 | Medallas y kits para eventos</title><meta name="kit-version" content="catalogo-v5">
+<title>FABRIK2 | Medallas y kits para eventos</title><meta name="kit-version" content="catalogo-v6">
+<script>
+const appearance=(()=>{
+ const media=matchMedia('(prefers-color-scheme: dark)');
+ let choice='dark';
+ try{choice=localStorage.getItem('fabrik-appearance')||choice;}catch{}
+ function apply(){
+   const theme=choice==='auto'?(media.matches?'dark':'light'):choice;
+   document.documentElement.dataset.theme=theme;
+   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===choice));
+ }
+ media.addEventListener('change',apply);
+ apply();
+ return {apply,select(value){choice=value;apply();try{localStorage.setItem('fabrik-appearance',value)}catch{}}};
+})();
+</script>
 <style>
 :root{color-scheme:light;--ink:#101b21;--muted:#4c5c62;--line:#d6e0df;--green:#e2fa75;--bg:#f2f6f5;--dark:#10242a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.46 system-ui,sans-serif}header{background:var(--dark);color:white}.hero{max-width:1200px;margin:auto;padding:30px 26px 40px;position:relative}.brand{font-size:.78rem;letter-spacing:.15em;color:var(--green);font-weight:800}.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1;letter-spacing:-.065em;margin:26px 0 10px}.hero p{color:#cedbdc;margin:0;max-width:36rem}.layout{max-width:1200px;margin:auto;padding:26px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(295px,1fr);gap:22px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}.panel+.panel{margin-top:16px}h2,h3,p{margin-top:0}h2{font-size:1.32rem;letter-spacing:-.035em;margin-bottom:4px}h3{font-size:1rem;margin-bottom:4px}.muted{color:var(--muted);font-size:.9rem}.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category{line-height:1.15;min-height:52px;padding:8px;font-size:.9rem}.category[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0 18px}.field{display:grid;gap:5px;margin:0;font-weight:650;font-size:.9rem;min-width:0}.full{grid-column:1/-1}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;min-width:0;background:white;border:1px solid #aebfbc;border-radius:8px;padding:9px;color:var(--ink);min-height:44px}input[type=file]{padding:7px}textarea{resize:vertical}button{cursor:pointer;background:white;border:1px solid #aebfbc;padding:10px 14px;border-radius:9px;font-weight:750;color:var(--ink);min-height:43px}button.primary{background:var(--green);border-color:#a8bf48}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid #167665;outline-offset:2px}.notice{margin:12px 0 0;font-size:.9rem;color:#185e4e;min-height:1.3em}.summary{position:sticky;top:15px}.summary header{background:none;color:inherit;display:flex;justify-content:space-between;gap:10px;align-items:start}.badge{background:#e8efed;border-radius:100px;padding:3px 10px;white-space:nowrap;font-size:.8rem;font-weight:740}.empty{padding:20px 12px;border:1px dashed #b4c5c1;border-radius:9px;color:var(--muted);margin:10px 0 14px}.line{padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.line p{font-size:.91rem;color:var(--muted);margin:0 0 8px}.line button{font-size:.83rem;padding:6px 10px;min-height:36px;margin-right:6px}.output{display:grid;gap:8px;margin-top:15px}.estimate{margin:12px 0 0}.preview{max-width:140px;max-height:105px;object-fit:contain;border:1px solid var(--line);border-radius:8px}.foot{max-width:1200px;margin:auto;padding:0 26px 25px;color:var(--muted);font-size:.9rem}@media(max-width:740px){.layout{grid-template-columns:1fr;padding:14px;gap:14px}.panel{padding:15px}.summary{position:static}.hero{padding:23px 15px 29px}.hero h1{margin:18px 0 8px}.foot{padding:0 14px 18px}}@media(max-width:350px){.categories{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
 
@@ -18,8 +33,9 @@ body{background:var(--bg)}
 @media(max-width:650px){.kit-jump{display:inline-flex;align-items:center;min-height:44px;flex:none;padding:8px 10px;border:1px solid #f6cadf;border-radius:100px;color:#fff4f8;text-decoration:none;font-size:.85rem;font-weight:750}.hero{gap:9px}.order{padding:12px}.order-action{min-height:48px}}
 .asset{min-width:0;border:1px solid #d9b6ca;background:#fff9fc;border-radius:12px;padding:10px}.asset .field,.asset p{margin:0;overflow-wrap:anywhere}.asset input{width:100%;min-width:0}.asset img{max-height:110px;max-width:100%;object-fit:contain;display:block;margin:5px 0}.artwork{margin:0 18px 14px;padding:10px;border-radius:12px;background:#fff9fc;border:1px solid #e3d0da}.artwork figcaption{font-size:.82rem;color:#593d4c;font-weight:750;overflow-wrap:anywhere}.artwork img{display:block;max-height:215px;max-width:100%;margin:5px auto;object-fit:contain}.product-message{grid-column:1/-1;margin:1px 0;border-left:3px solid #d9a92f;border-radius:4px;background:#fff6df;color:#5b4420;padding:8px 10px;font-size:.84rem}.order-links,.order-files{display:grid;gap:5px}.order-alt{min-height:44px;display:grid;place-items:center;text-align:center;border:1px solid #b4cfbe;border-radius:9px;padding:7px;color:#0c6244;background:#fff;font-weight:700;font-size:.85rem;text-decoration:none}.order-alt:hover{text-decoration:underline}.order-files button{min-height:44px;text-align:left;overflow-wrap:anywhere;background:white;font-size:.82rem}
 </style>
-<link rel="stylesheet" href="estudio.css?v=5">
-<link rel="stylesheet" href="galeria.css?v=5">
+<link rel="stylesheet" href="estudio.css?v=6">
+<link rel="stylesheet" href="galeria.css?v=6">
+<link rel="stylesheet" href="apariencia.css?v=6">
 </head>
 <body data-view="browse">
 <div id="welcome" hidden>
@@ -45,7 +61,16 @@ body{background:var(--bg)}
   <button data-page="award">Reconocimientos</button>
   <button data-page="med">Personaliza tu medalla</button>
   <button data-page="kit" id="kitJump">Tu kit</button>
-</nav></div></header>
+</nav>
+<div class="themePicker" role="group" aria-label="Tema de la página">
+ <button type="button" data-mode="light" title="Tema claro" aria-label="Tema claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+ <button type="button" data-mode="dark" title="Tema oscuro" aria-label="Tema oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg></button>
+ <button type="button" data-mode="auto" title="Tema del dispositivo" aria-label="Tema del dispositivo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></svg></button>
+</div></div></header>
+<script>
+appearance.apply();
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>appearance.select(b.dataset.mode));
+</script>
 <main class="layout">
 <section id="clothes" hidden><h2>Ropa y accesorios</h2><div id="categories" class="categories"></div></section>
 <section id="collection" aria-labelledby="collectionTitle">
@@ -62,8 +87,8 @@ body{background:var(--bg)}
 </section>
 <section class="stage" aria-labelledby="stageTitle" hidden>
 <button type="button" id="moreClothes" hidden>‹ Ropa y accesorios</button><div class="stage-head"><p id="stageLabel">Vista previa</p><h2 id="stageTitle">Medallas</h2></div>
-<div id="selectedView" hidden><img id="selectedImage" alt=""><button type="button" id="viewModel">Ver simulación</button></div>
-<button type="button" id="viewRef" hidden>Ver referencia</button>
+<div id="selectedView" hidden><img id="selectedImage" alt=""></div>
+<div id="medalActions" hidden><button id="pickReference" type="button">Elegir otra medalla</button><button id="toggleArt" type="button" hidden>Ver referencia</button></div>
 <div id="designStage">
 <svg id="render" role="img" aria-label="Ilustración del producto" viewBox="0 0 420 300"></svg>
 <figure class="artwork" id="artwork" hidden><figcaption id="artworkLabel"></figcaption><img id="artworkImage" alt="Diseño completo cargado"></figure><div class="stage-foot"><p id="stageMeta">Ilustración de referencia</p><button type="button" class="flip" id="flip" hidden>Ver reverso</button></div>
@@ -82,7 +107,7 @@ body{background:var(--bg)}
   <div class="photo-caption"><div aria-live="polite"><span id="position"></span><h2 id="catalogTitle"></h2></div>
   <button type="button" id="chooseView">Personalizar →</button></div>
 </dialog>
-<script src="galeria.js?v=5"></script>
+<script src="galeria.js?v=6"></script>
 <script>
 'use strict';
 const products={med:'Medallas',tee:'Playeras',wind:'Rompevientos',award:'Reconocimientos',sock:'Calcetas',mask:'Bandanas',bib:'Números de corredor',bag:'Morral'};
@@ -103,7 +128,9 @@ function icon(key){
  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
  const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',paths[key]);svg.append(path);return svg;
 }
-let reverse=false;
+let reverse=false,showReference=false;
+q('toggleArt').onclick=()=>{showReference=!showReference;drawStage();};
+q('pickReference').onclick=()=>view('browse');
 let selected='med',editing=null,items=[],assets={},urls={},revision=0;
 const blobs=new Map(),labels={front:'Diseño · frente',back:'Diseño · reverso',design:'Archivo de diseño',ribbon:'Diseño de listón sublimado'};
 const formats={front:'.jpg,.jpeg,.png,.webp,.pdf,.ai,.cdr',back:'.jpg,.jpeg,.png,.webp,.pdf,.ai,.cdr',design:'.jpg,.jpeg,.png,.webp,.pdf,.ai,.cdr',ribbon:'.jpg,.jpeg,.png,.pdf'};
@@ -181,7 +208,7 @@ const input=(id,label,attr='')=>'<label class="field">'+label+'<input id="'+id+'
 const conditional=(id,inside)=>'<div class="full" id="'+id+'" hidden>'+inside+'</div>';
 function setFields(item){
  for(const a of Object.values(assets))if(a.pending)blobs.delete(a.id);
- release();reverse=false;revision++;assets={...(item?.assets||{})};
+ release();reverse=false;showReference=false;revision++;assets={...(item?.assets||{})};
  let h='';
  if(selected==='med'){
   h+='<fieldset class="med-spec"><legend>Tamaño y caras de la medalla</legend>'+input('cm','Tamaño (cm)','type="number" min="6" max="10" step="0.1" value="6" aria-describedby="medSizeHelp" required')+
@@ -256,7 +283,7 @@ function view(name){
  for(const tab of tabs)tab.setAttribute('aria-pressed',tab.dataset.page===active);
  q('moreClothes').hidden=active!=='clothes'||!edit;
  if(last!==name||edit){
-   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.querySelector('main').animate){
+   if(!edit&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.querySelector('main').animate){
      const main=document.querySelector('main');
      main.getAnimations().forEach(a=>a.cancel());
      main.animate([{opacity:.22,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:270,easing:'ease-out'});
@@ -355,7 +382,7 @@ fields.addEventListener('change',e=>{
   }
   if(assets[slot]?.pending)blobs.delete(assets[slot].id);
   release(slot);
-  if(selected==='med'&&['front','back'].includes(slot))gallery.preview();
+  if(selected==='med'&&['front','back'].includes(slot))showReference=false;
   const id=crypto.randomUUID(),picture=['.jpg','.jpeg','.png','.webp'].includes(ext);
   blobs.set(id,f);assets[slot]={name:f.name,id,picture,pending:true};
   if(picture)urls[slot]=URL.createObjectURL(f);
@@ -466,7 +493,6 @@ q('download').onclick=()=>{
  const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'})),a=node('a');a.href=url;a.download='solicitud-arma-tu-kit.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 
-const swatches={'Oro':['#f4d27e','#9b5626'],'Plata':['#edf4fb','#768fa0'],'Cobre':['#f0ab85','#8a4328'],'Níquel':['#dce0d1','#71806d'],'Impresión digital':['#f0baff','#84329c'],'Insertos':['#a2d7cd','#34675e'],'Negro eléctrico':['#6a5d80','#191523']};
 const svgPath=(d,fill,stroke='#481936',width='2')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
 function drawStage(){
  const kind=selected, f=id=>q(id)?.value||'', sides=fields.querySelector('input[name="side"]:checked')?.value, two=kind==='med'&&sides===options.side[1];
@@ -474,25 +500,31 @@ function drawStage(){
  if(!two)reverse=false;
  const slot=kind==='med'?(reverse?'back':'front'):'design';
  const art=activeSlot(slot)?urls[slot]:'';
- q('artwork').hidden=!art;
+ const medal=kind==='med';
+ const hasDesign=medal&&['front','back'].some(key=>activeSlot(key)&&urls[key]);
+ const usePhoto=medal&&(!hasDesign||showReference);
+ q('render').toggleAttribute('hidden',medal);
+ q('selectedView').hidden=!usePhoto;
+ q('medalActions').hidden=!medal;
+ q('toggleArt').hidden=!hasDesign;
+ q('toggleArt').textContent=usePhoto?'Ver mi diseño':'Ver referencia';
+ q('pickReference').textContent=gallery.reference()?'Cambiar referencia':'Elegir referencia';
+ q('stageLabel').textContent=usePhoto?(gallery.reference()?'Referencia elegida':'Ejemplo del catálogo'):medal?'Tu diseño':'Vista previa';
+ q('artwork').hidden=!art||usePhoto;
  if(art){q('artworkImage').src=art;q('artworkLabel').textContent=labels[slot]+' · '+assets[slot].name;}
  else q('artworkImage').removeAttribute('src');
- q('flip').hidden=!two;q('flip').textContent=reverse?'Ver frente':'Ver reverso';
+ q('flip').hidden=!two||usePhoto;q('flip').textContent=reverse?'Ver frente':'Ver reverso';
  q('stageTitle').textContent=products[kind];
- const c=swatches[f('finish')]||swatches.Oro;
- const frame='<defs><pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#906078" opacity=".28"/></pattern><linearGradient id="metal" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient><clipPath id="badgeCrop"><circle cx="210" cy="179" r="50"/></clipPath><clipPath id="awardCrop"><rect x="172" y="117" width="76" height="79" rx="5"/></clipPath></defs><rect width="420" height="298" fill="url(#dots)"/><ellipse cx="210" cy="260" rx="110" ry="13" fill="#744357" opacity=".14"/>';
+ if(medal){
+   q('render').replaceChildren();
+   q('stageTitle').textContent=usePhoto?gallery.photoName():(reverse?'Reverso':'Frente');
+   const caption=usePhoto?'La foto es una referencia.':art?'':assets[slot]?.name||'Falta el diseño de esta cara.';
+   q('stageMeta').textContent=[caption,f('cm')?f('cm')+' cm':'',f('finish')==='Otro'?f('otherFinish'):f('finish'),sides].filter(Boolean).join(' · ');
+   return;
+ }
+ const frame='<defs><pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#906078" opacity=".28"/></pattern><clipPath id="awardCrop"><rect x="172" y="117" width="76" height="79" rx="5"/></clipPath></defs><rect width="420" height="298" fill="url(#dots)"/><ellipse cx="210" cy="260" rx="110" ry="13" fill="#744357" opacity=".14"/>';
  let shape='', meta='Ilustración de referencia';
- if(kind==='med'){
-  const cm=Math.max(6,Math.min(10,Number(f('cm'))||6)),scale=.8+(cm-6)*.075, sublimated=f('ribbon')==='Sublimado';
-  const icon=reverse?svgPath('M184 184h52 M194 196h32 M199 172h22','none',c[1],'3'):svgPath('M210 143l10 23 24 2-18 15 6 24-22-13-22 13 6-24-18-15 24-2z','#fff0bd',c[1],'2');
-  const ink=Number(f('inks'))||0;
-  const inkmarks=Array.from({length:f('enamel')==='Con esmalte'?ink:0},(_,i)=>'<circle cx="'+(210-(ink-1)*7+i*14)+'" cy="221" r="4" fill="'+['#c94c67','#285d63','#8b54b4','#b9751f'][i]+'"/>').join('');
-  shape='<g transform="translate(210 160) scale('+scale+') translate(-210 -160)">'+svgPath('M157 22h36l39 102h-30z',sublimated?'#c55385':'#68284f')+svgPath('M227 22h36l-45 101h-30z',sublimated?'#e5a45f':'#9a4169')+
-  (sublimated?svgPath('M168 26l42 92 M250 26l-39 92','none','#ffdf9b','3'):'')+
-  '<rect x="199" y="104" width="22" height="20" rx="5" fill="url(#metal)" stroke="'+c[1]+'" stroke-width="3"/><circle cx="210" cy="179" r="64" fill="url(#metal)" stroke="'+c[1]+'" stroke-width="4"/><circle cx="210" cy="179" r="53" fill="'+c[0]+'" stroke="'+c[1]+'" stroke-width="2"/>'+
-  (art?'<image href="'+art+'" x="160" y="129" width="100" height="100" clip-path="url(#badgeCrop)" preserveAspectRatio="xMidYMid meet"/>':icon)+inkmarks+'</g>';
-  meta=(f('finish')||'Oro de muestra')+' · '+cm+' cm · '+(reverse?'Reverso':(sides===options.side[0]?'1 cara':'Frente'));
- }else if(kind==='tee'||kind==='wind'){
+ if(kind==='tee'||kind==='wind'){
   const sl=f('sleeve'), jacket=kind==='wind';
   const cut=jacket||sl==='Larga'?'M149 64l-47 31-32 113 36 10 32-92v115h144V126l32 92 36-10-32-113-47-31':'M149 64l-47 31-25 46 45 21 16-34v113h144V128l16 34 45-21-25-46-47-31';
   const tank='M157 64h31q22 30 44 0h31v39q-1 27 19 35v103H138V138q20-8 19-35z';

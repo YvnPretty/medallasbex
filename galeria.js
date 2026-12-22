@@ -71,27 +71,18 @@ const gallery = (() => {
     start=null;
     if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.35)move(dx>0?-1:1);
   },{passive:true});
-  function preview(showRef=false){
-    el('selectedView').hidden=!showRef;
-    el('designStage').hidden=showRef;
-    el('viewRef').hidden=!ref||showRef;
-    el('stageLabel').textContent=showRef?'Referencia':'Vista previa';
-  }
   function setRef(n){
     ref=n;
     el('chosenPhoto').hidden=!ref;
     el('refName').textContent=ref?title(ref):'';
-    if(ref){el('selectedImage').src=url(ref);el('selectedImage').alt=title(ref);}
-    preview(Boolean(ref));
+    el('selectedImage').src=url(ref||7);el('selectedImage').alt=title(ref||7);
   }
-  el('chooseView').onclick=()=>{dialog.close();selectProduct('med');setRef(current);};
-  el('clearPhoto').onclick=()=>setRef(0);
-  el('viewModel').onclick=()=>preview();
-  el('viewRef').onclick=()=>preview(true);
+  el('chooseView').onclick=()=>{dialog.close();selectProduct('med');setRef(current);showReference=true;drawStage();};
+  el('clearPhoto').onclick=()=>{setRef(0);showReference=false;drawStage();};
   return {
     open:display,
     reset(isMedal,value){setRef(isMedal?titles.findIndex((_,i)=>title(i+1)===value)+1:0);},
     reference:()=>ref?title(ref):'',
-    preview
+    photoName:()=>titles[(ref||7)-1]
   };
 })();
