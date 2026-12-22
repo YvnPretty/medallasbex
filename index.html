@@ -18,20 +18,47 @@ body{background:var(--bg)}
 @media(max-width:650px){.kit-jump{display:inline-flex;align-items:center;min-height:44px;flex:none;padding:8px 10px;border:1px solid #f6cadf;border-radius:100px;color:#fff4f8;text-decoration:none;font-size:.85rem;font-weight:750}.hero{gap:9px}.order{padding:12px}.order-action{min-height:48px}}
 .asset{min-width:0;border:1px solid #d9b6ca;background:#fff9fc;border-radius:12px;padding:10px}.asset .field,.asset p{margin:0;overflow-wrap:anywhere}.asset input{width:100%;min-width:0}.asset img{max-height:110px;max-width:100%;object-fit:contain;display:block;margin:5px 0}.artwork{margin:0 18px 14px;padding:10px;border-radius:12px;background:#fff9fc;border:1px solid #e3d0da}.artwork figcaption{font-size:.82rem;color:#593d4c;font-weight:750;overflow-wrap:anywhere}.artwork img{display:block;max-height:215px;max-width:100%;margin:5px auto;object-fit:contain}.product-message{grid-column:1/-1;margin:1px 0;border-left:3px solid #d9a92f;border-radius:4px;background:#fff6df;color:#5b4420;padding:8px 10px;font-size:.84rem}.order-links,.order-files{display:grid;gap:5px}.order-alt{min-height:44px;display:grid;place-items:center;text-align:center;border:1px solid #b4cfbe;border-radius:9px;padding:7px;color:#0c6244;background:#fff;font-weight:700;font-size:.85rem;text-decoration:none}.order-alt:hover{text-decoration:underline}.order-files button{min-height:44px;text-align:left;overflow-wrap:anywhere;background:white;font-size:.82rem}
 </style>
+<link rel="stylesheet" href="galeria.css">
 </head>
 <body>
 <header><div class="hero"><div><span class="brand">DISEÑO PARA EVENTOS</span><h1>Estudio del Kit</h1></div><p>Diseña el producto. Mira cómo cambia. Arma tu kit.</p><a class="kit-jump" id="kitJump" href="#tu-kit">Ver mi kit</a></div></header>
 <main class="layout">
 <nav class="selector" aria-label="Elige un producto"><div class="categories" id="categories" aria-label="Productos"></div></nav>
 <section class="stage" aria-labelledby="stageTitle">
-<div class="stage-head"><p>Vista previa en vivo</p><h2 id="stageTitle">Medallas</h2></div>
+<div class="stage-head"><p id="stageLabel">Vista previa en vivo</p><h2 id="stageTitle">Medallas</h2></div>
+<div id="medalTools" role="group" aria-label="Vista de medallas">
+  <button id="showPhotos" type="button" aria-pressed="true">Fotos reales</button>
+  <button id="showModel" type="button" aria-pressed="false">Mi diseño</button>
+</div>
+<div class="photos" id="medalPhotos">
+  <div class="photo-frame" id="photoFrame">
+    <button id="expandPhoto" type="button" aria-label="Ampliar foto"><img id="mainPhoto" alt="" fetchpriority="high"></button>
+    <button type="button" class="photo-nav prev" aria-label="Foto anterior">‹</button>
+    <button type="button" class="photo-nav next" aria-label="Foto siguiente">›</button>
+  </div>
+  <div class="photo-info"><div aria-live="polite"><strong id="photoName"></strong><span id="photoCode"></span></div><button id="allPhotos" type="button">Ver las 55 fotos</button></div>
+  <div id="strip"></div>
+  <div class="photo-actions"><button class="primary" id="usePhoto" type="button">Usar como referencia</button></div>
+</div>
+<div id="designStage">
 <svg id="render" role="img" aria-label="Ilustración del producto" viewBox="0 0 420 300"></svg>
 <figure class="artwork" id="artwork" hidden><figcaption id="artworkLabel"></figcaption><img id="artworkImage" alt="Diseño completo cargado"></figure><div class="stage-foot"><p id="stageMeta">Ilustración de referencia</p><button type="button" class="flip" id="flip" hidden>Ver reverso</button></div>
-</section>
-<section class="panel editor" aria-labelledby="custom"><h2 id="custom">Personaliza tu producto</h2><form id="product"><div id="fields" class="grid"></div><button type="submit" class="primary" id="add">Agregar al kit</button> <button type="button" id="cancel" hidden>Cancelar edición</button></form><p class="notice" id="notice" role="status"></p></section>
+</div></section>
+<section class="panel editor" aria-labelledby="custom"><h2 id="custom">Personaliza tu producto</h2><div id="chosenPhoto" hidden><span id="refName"></span><button type="button" id="clearPhoto">Quitar</button></div><form id="product"><div id="fields" class="grid"></div><button type="submit" class="primary" id="add">Agregar al kit</button> <button type="button" id="cancel" hidden>Cancelar edición</button></form><p class="notice" id="notice" role="status"></p></section>
 <aside class="panel summary" id="tu-kit" aria-labelledby="summary"><header><h2 id="summary">Tu kit</h2><span class="badge" id="count" aria-live="polite">0 piezas</span></header><div id="list"></div><div class="output"><label class="field">ESPECIFICACIONES <textarea id="notes" maxlength="500" rows="2" placeholder="Ej. nombre del evento o fecha de entrega"></textarea></label><label class="field">Correo electrónico de contacto (opcional)<input id="email" type="email" autocomplete="email" maxlength="254" placeholder="correo@ejemplo.com"></label><section class="order" aria-labelledby="order-title"><h3 id="order-title">Cotiza tu kit</h3><p id="orderHint">Agrega un producto para preparar tu pedido.</p><a class="order-action" id="orderWhatsapp" role="link" aria-disabled="true" aria-describedby="orderHint" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.6 7.3L4 20l1-3.7a8.4 8.4 0 1 1 15.5-4.7Z"/><path d="M9.3 8.3c.7 2.8 2.2 4.4 5.1 5.1l.9-1.1 1.5.7c.1.8-.5 1.5-1.3 1.5-3.7-.2-6.5-3-6.7-6.7 0-.8.7-1.4 1.5-1.3l.7 1.5-1.1.9"/></svg><span>Pedir por WhatsApp</span></a><div class="order-links" id="orderLinks" hidden><a class="order-alt" id="orderWeb" target="_blank" rel="noopener noreferrer">Abrir WhatsApp Web</a><a class="order-alt" id="orderDesktop">Abrir aplicación de escritorio (pegar texto)</a><button type="button" class="order-copy" id="copyOrder">Copiar pedido completo</button></div><p class="assist" id="orderStatus" role="status" hidden></p><label class="field order-paste" id="manualOrder" hidden>Texto del pedido<textarea id="orderText" readonly rows="4"></textarea></label><p>Precios y entrega por confirmar. Los archivos no se envían automáticamente: adjúntalos en WhatsApp.</p><div class="order-files" id="orderFiles" hidden></div></section><button type="button" class="secondary" id="download" disabled>Descargar solicitud</button></div></aside>
 </main>
 <footer class="foot">Tu kit se guarda en este navegador. Los archivos quedan en este dispositivo y se comparten solo cuando tú los adjuntas.</footer>
+<dialog id="catalog" aria-labelledby="catalogTitle">
+  <div class="catalog-head"><h2 id="catalogTitle">Medallas</h2><button type="button" id="closeCatalog">Cerrar</button></div>
+  <div id="photoGrid"></div>
+  <div id="zoom" hidden>
+    <img id="zoomPhoto" alt="">
+    <button type="button" class="photo-nav prev" aria-label="Foto anterior">‹</button>
+    <button type="button" class="photo-nav next" aria-label="Foto siguiente">›</button>
+  </div>
+  <button type="button" id="chooseView" hidden>Ver en el estudio</button>
+</dialog>
+<script src="galeria.js"></script>
 <script>
 'use strict';
 const products={med:'Medallas',tee:'Playeras',wind:'Rompevientos',award:'Reconocimientos',sock:'Calcetas',mask:'BANDANAS',bib:'Números de corredor',bag:'Morral'};
@@ -138,6 +165,7 @@ function setFields(item){
  if(selected==='med')h+=slotMarkup('ribbon');
  if(needsApproval.includes(selected))h+='<p class="product-message">'+approvalText+'</p>';
  fields.innerHTML=h;
+ gallery.reset(selected==='med',item?.details?.reference);
  if(item){
    q('qty').value=item.qty;
    for(const [key,val] of Object.entries(item.details)) if(q(key))q(key).value=val;
@@ -160,7 +188,7 @@ function conditions(){
  syncSlots();
  drawStage();
 }
-const names={finish:'Acabado',otherFinish:'Especificación',cm:'Tamaño',side:'Vista',enamel:'Esmalte',inks:'Tintas',ribbon:'Listón',fabric:'Tela',sleeve:'Manga',size:'Talla',otherSize:'Especificación de talla',design:'Diseño',idea:'Idea para el diseño',bibRange:'Numeración'};
+const names={reference:'Foto de referencia FABRIK2',finish:'Acabado',otherFinish:'Especificación',cm:'Tamaño',side:'Vista',enamel:'Esmalte',inks:'Tintas',ribbon:'Listón',fabric:'Tela',sleeve:'Manga',size:'Talla',otherSize:'Especificación de talla',design:'Diseño',idea:'Idea para el diseño',bibRange:'Numeración'};
 function describe(item){
  const parts=Object.entries(item.details).filter(([k])=>Object.hasOwn(names,k)).map(([k,v])=>names[k]+': '+v+(k==='cm'?' cm':''));
  for(const [slot,a] of Object.entries(item.assets||{}))if(a?.name&&labels[slot])parts.push(labels[slot]+': '+a.name);
@@ -219,6 +247,7 @@ fields.addEventListener('change',e=>{
   }
   if(assets[slot]?.pending)blobs.delete(assets[slot].id);
   release(slot);
+  if(selected==='med'&&['front','back'].includes(slot))gallery.preview();
   const id=crypto.randomUUID(),picture=['.jpg','.jpeg','.png','.webp'].includes(ext);
   blobs.set(id,f);assets[slot]={name:f.name,id,picture,pending:true};
   if(picture)urls[slot]=URL.createObjectURL(f);
@@ -231,6 +260,7 @@ form.addEventListener('submit',e=>{
  e.preventDefault();
  if(!form.reportValidity())return;
  const data=Object.fromEntries(new FormData(form)),qty=Number(data.qty);delete data.qty;
+ if(selected==='med'&&gallery.reference())data.reference=gallery.reference();
  const chosen={},outdated=[];
  for(const [slot,a] of Object.entries(assets)){
   if(!activeSlot(slot))continue;
